@@ -20,9 +20,9 @@
   --muted: 210 40% 96.1%;
   --muted-foreground: 215.4 16.3% 46.9%;
 
-  /* Subtle accent tint based on #ff0049 */
-  --accent: 343 100% 96%;
-  --accent-foreground: 343 100% 50%; /* exact #ff0049 */
+  /* Subtle accent tint based on #FF9F1C */
+  --accent: 35 100% 96%;
+  --accent-foreground: 35 100% 56%; /* #FF9F1C */
 
   --destructive: 0 84.2% 60.2%;
   --destructive-foreground: 210 40% 98%;

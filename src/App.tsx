@@ -3,7 +3,7 @@ import { Dashboard } from "./components/Dashboard";
 import { Orders } from "./components/Orders";
 import { HR } from "./components/HR";
 import { CRM } from "./components/CRM";
-import { Agent } from "./components/Agent";
+import { InsuranceConcierge } from "./components/InsuranceConcierge";
 import { Links } from "./components/Links";
 import { RoleProvider, useRole } from "./contexts/RoleContext";
 
@@ -95,7 +95,7 @@ function AppContent() {
   } else if (currentPage === 'orders') {
     return <Orders onLogout={handleLogout} onNavigate={handleNavigate} />;
   } else if (currentPage === 'agent') {
-    return <Agent onLogout={handleLogout} onNavigate={handleNavigate} />;
+    return <InsuranceConcierge onLogout={handleLogout} onNavigate={handleNavigate} />;
   }
 
   return <Dashboard onLogout={handleLogout} onNavigate={handleNavigate} />;

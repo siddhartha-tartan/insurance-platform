@@ -1,8 +1,8 @@
-# Employee Financial Wellness Platform - Project Directions
+# Insurance Wellness Platform - Project Directions
 
 ## 🎯 Project Overview
 
-An **AI-centric, corporate-branded unified digital hub** where employees can access banking and financial services seamlessly within their work ecosystem. Built for Kotak811 + Tartan partnership.
+An **AI-centric, corporate-branded unified digital hub** where employees can understand coverage, manage claims, and engage with wellness benefits within their work ecosystem.
 
 ## 🏗️ Architecture & Design Philosophy
 
@@ -16,14 +16,14 @@ An **AI-centric, corporate-branded unified digital hub** where employees can acc
 - **Frontend**: React + TypeScript
 - **Styling**: Tailwind CSS + shadcn/ui components
 - **Font**: Plus Jakarta Sans
-- **Color Scheme**: Kotak811 theme
+- **Color Scheme**: Brand theme
 - **State Management**: React hooks
 - **Build Tool**: Vite
 
 ## 📐 Current Layout Structure
 
 ### 1. Login Page (`/src/components/Login.tsx`)
-- **Left (60%)**: Geographic illustration with Kotak811 branding
+- **Left (60%)**: Geographic illustration with corporate branding
 - **Right (40%)**: Mobile OTP login
   - Step 1: Phone number input (auto-focused)
   - Step 2: OTP verification (auto-focused)
@@ -46,8 +46,8 @@ An **AI-centric, corporate-branded unified digital hub** where employees can acc
   - Agentic thinking visualization
 
 #### Header
-- Kotak811 branding
-- Navigation: Dashboard | My Orders
+- Brand header
+- Navigation: Overview | Policies & Claims | Concierge
 - User dropdown menu (Profile, Settings, Logout)
 
 ### 3. My Orders Page (`/src/components/Orders.tsx`)
@@ -180,11 +180,11 @@ Employee's financial products and applications overview.
 
 ## 🎨 Design System
 
-### Colors (Kotak811 Theme)
+### Colors (Brand Theme)
 ```css
 --primary: 231 100% 61%;     /* Primary brand blue (#3857ff) */
 --secondary: 231 100% 96%;   /* Soft blue surfaces */
---accent: 343 100% 96%;      /* Subtle accent tint from #ff0049 */
+--accent: 35 100% 96%;      /* Subtle accent tint from #FF9F1C */
 ```
 
 ### Spacing
@@ -351,8 +351,8 @@ src/
 
 ## 📞 Support & Contact
 
-- **Kotak811**: Primary banking partner
-- **Tartan**: Technology platform provider
+- **Insurance carrier**: Primary insurance partner
+- **Platform provider**: Technology platform provider
 - **Company HR**: Employee benefits coordination
 
 ---

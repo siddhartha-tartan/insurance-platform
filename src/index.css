@@ -14,7 +14,7 @@
     font-family: 'Plus Jakarta Sans', sans-serif;
   }
   :root {
-    /* Kotak811 Theme – built around #3857ff (primary) and #ff0049 (accent) */
+    /* Brand theme – built around #3857ff (primary) and #FF9F1C (accent) */
     --background: 210 20% 98%;
     --foreground: 215 25% 15%;
 
@@ -35,9 +35,9 @@
     --muted: 210 25% 95%;
     --muted-foreground: 215 15% 45%;
 
-    /* Subtle accent tint based on #ff0049, still light for backgrounds */
-    --accent: 343 100% 96%;
-    --accent-foreground: 343 100% 50%; /* exact #ff0049 */
+    /* Subtle accent tint based on #FF9F1C, still light for backgrounds */
+    --accent: 35 100% 96%;
+    --accent-foreground: 35 100% 56%; /* #FF9F1C */
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
@@ -46,12 +46,12 @@
     --input: 210 20% 90%;
     --ring: 231 100% 61%;
 
-    /* Chart palette using brand blue + accent red */
+    /* Chart palette using brand blue + accent orange */
     --chart-1: 231 100% 61%; /* primary */
     --chart-2: 231 100% 50%;
-    --chart-3: 343 100% 50%; /* accent */
-    --chart-4: 343 100% 60%;
-    --chart-5: 343 100% 70%;
+    --chart-3: 35 100% 56%; /* accent */
+    --chart-4: 35 100% 62%;
+    --chart-5: 35 100% 70%;
 
     --radius: 0.75rem
   }
@@ -65,7 +65,7 @@
     --popover: 215 25% 12%;
     --popover-foreground: 210 20% 98%;
 
-    /* Kotak811 in Dark Mode – brighter blue on dark */
+    /* Dark mode adjustments */
     --primary: 231 100% 70%;
     --primary-foreground: 215 30% 8%;
 

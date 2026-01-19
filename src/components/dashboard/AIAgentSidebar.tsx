@@ -30,109 +30,95 @@ export const AIAgentSidebar: React.FC<AIAgentSidebarProps> = ({ userName, salary
   const smartActions = [
     {
       Icon: PiggyBank,
-      question: 'What interest rate for personal loan?',
-      shortLabel: 'Loan Interest Rate',
+      question: 'What documents are needed for a reimbursement claim?',
+      shortLabel: 'Claim Checklist',
       agenticResponse: {
         thinking: [
-          '🔍 Accessing your financial profile...',
-          '📊 Health score detected: 78/100 (Good)',
-          '💰 Annual income verified: ₹8.5L',
-          '📅 Employment tenure: 3.5 years',
-          '🏦 Checking Kotak811 rate database...',
-          '🎯 Cross-referencing with employee benefits...',
-          '✨ Calculating personalized rate...'
+          '🔍 Identifying claim type and policy requirements...',
+          '📄 Fetching standard document checklist...',
+          '🏥 Validating network / provider details...',
+          '✅ Preparing a step-by-step upload guide...'
         ],
         result: {
-          title: 'Personal Loan Rate',
-          value: '10.5% p.a.',
+          title: 'Reimbursement Claim Checklist',
+          value: '6 key documents',
           details: [
-            '💵 Pre-approved amount: ₹15L',
-            '📅 Flexible tenure: Up to 5 years',
-            '🎁 Processing fee: ₹0 (Waived)',
-            '✅ Zero collateral required',
-            '⚡ Instant disbursal in 24 hours'
+            'Hospital bills & receipts',
+            'Discharge summary',
+            'Prescriptions & reports',
+            'ID proof of patient',
+            'Cancelled cheque / bank details',
+            'Policy / e-card (if required)'
           ]
         }
       }
     },
     {
       Icon: Home,
-      question: 'Am I eligible for home loan?',
-      shortLabel: 'Home Loan Check',
+      question: 'What is my coverage and what is excluded?',
+      shortLabel: 'Coverage Summary',
       agenticResponse: {
         thinking: [
-          '🏠 Analyzing home loan eligibility...',
-          '💼 Income assessment: ₹8.5L/year',
-          '📈 Credit score verification in progress...',
-          '🧮 Calculating EMI capacity (40% of income)...',
-          '🎯 Max loan amount: ₹50L approved',
-          '🏆 Special corporate rate detected',
-          '✅ Final eligibility confirmed'
+          '🛡️ Reading plan benefits and limits...',
+          '📑 Checking common exclusions...',
+          '🔎 Highlighting key conditions and waiting periods...',
+          '✅ Summarizing in plain language...'
         ],
         result: {
-          title: 'Home Loan Eligibility',
-          value: 'Yes! Up to ₹50L',
+          title: 'Coverage Summary',
+          value: 'Base cover active',
           details: [
-            '💎 Interest rate: 8.25% p.a. (Corporate)',
-            '📅 Max tenure: 20 years',
-            '💰 EMI: ₹34,200/month approx',
-            '🎁 Processing fee waived',
-            '💸 Tax benefits: Save up to ₹3.5L/year'
+            'Cashless hospitalization at network hospitals',
+            'Pre/post hospitalization (as per plan)',
+            'Room rent & sub-limits may apply',
+            'Waiting periods for specific conditions',
+            'Non-medical expenses typically excluded'
           ]
         }
       }
     },
     {
       Icon: LineChart,
-      question: 'How to save maximum tax?',
-      shortLabel: 'Tax Optimization',
+      question: 'How can wellness reduce future claims?',
+      shortLabel: 'Wellness Impact',
       agenticResponse: {
         thinking: [
-          '📊 Analyzing tax bracket for ₹8.5L income...',
-          '💰 Current liability: 30% tax slab',
-          '🔍 Scanning all available deductions...',
-          '💎 80C: ₹1.5L available',
-          '🏥 80D: Health insurance ₹25k',
-          '🎯 NPS 80CCD(1B): ₹50k extra',
-          '📈 Optimizing investment mix...',
-          '✨ Total tax saving calculated'
+          '📊 Reviewing participation in wellness activities...',
+          '🧠 Identifying preventive care opportunities...',
+          '🏃 Suggesting low-effort habit improvements...',
+          '✅ Creating a 30-day plan...'
         ],
         result: {
-          title: 'Tax Optimization Plan',
-          value: 'Save ₹1.56L',
+          title: '30-day Wellness Plan',
+          value: '3 simple steps',
           details: [
-            '📈 80C: ELSS Mutual Funds ₹1.5L',
-            '🏥 80D: Health insurance ₹25k',
-            '💼 80CCD(1B): NPS ₹50k',
-            '🏠 Home loan interest: Extra benefit',
-            '💰 Total tax saved: ₹1.56L'
+            'Book a preventive check-up',
+            'Daily 20–30 min walk for 7 days/week',
+            'Track sleep + hydration for 2 weeks'
           ]
         }
       }
     },
     {
       Icon: Gem,
-      question: 'Best investment for 1 year?',
-      shortLabel: 'Investment Advice',
+      question: 'Should I buy a top-up?',
+      shortLabel: 'Top-up Guidance',
       agenticResponse: {
         thinking: [
-          '📊 Analyzing current market conditions...',
-          '🎯 Assessing your risk profile: Moderate',
-          '💹 Comparing FD vs Debt Funds vs Liquid Funds...',
-          '🏦 Kotak811 FD rate: 7.5% p.a.',
-          '📈 Debt funds: 6-8% returns',
-          '💰 Factoring in liquidity needs...',
-          '✅ Best option identified'
+          '🧮 Estimating out-of-pocket risk vs base cover...',
+          '🏥 Reviewing typical hospitalization costs...',
+          '🛡️ Comparing top-up options and premiums...',
+          '✅ Recommending the best-fit option...'
         ],
         result: {
-          title: 'Best 1-Year Investment',
-          value: 'Fixed Deposit @ 7.5%',
+          title: 'Top-up Recommendation',
+          value: 'Consider ₹10L top-up',
           details: [
-            '💰 Returns: ₹7,500 per ₹1L',
-            '🛡️ Zero risk, fully guaranteed',
-            '🎁 Tax-saving FD option available',
-            '⚡ Premature withdrawal allowed',
-            '📊 Better than savings account (3.5%)'
+            'Best for protecting against large bills',
+            'Typically low monthly premium',
+            'Useful if you have dependents',
+            'Pairs well with base corporate cover',
+            'Review waiting periods / exclusions'
           ]
         }
       }

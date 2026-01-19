@@ -54,8 +54,8 @@ export const GoalJourneys: React.FC = () => {
             >
               <div className="flex items-start justify-between mb-6">
                 <div className="flex items-center space-x-4">
-                  <div className="w-12 h-12 rounded-2xl bg-gray-50 dark:bg-gray-700 flex items-center justify-center group-hover:bg-[#ff0049]/10 transition-colors">
-                    <goal.icon className="w-6 h-6 text-gray-600 dark:text-gray-300 group-hover:text-[#ff0049]" />
+                  <div className="w-12 h-12 rounded-2xl bg-gray-50 dark:bg-gray-700 flex items-center justify-center group-hover:bg-[#FF9F1C]/10 transition-colors">
+                    <goal.icon className="w-6 h-6 text-gray-600 dark:text-gray-300 group-hover:text-[#FF9F1C]" />
                   </div>
                   <div>
                     <h3 className="font-bold text-gray-900 dark:text-white text-base">{goal.title}</h3>

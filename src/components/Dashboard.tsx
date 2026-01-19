@@ -1,9 +1,11 @@
-import React, { useState } from "react";
+import React from "react";
 import { AIHeroSection } from "./dashboard/AIHeroSection";
 import { PreApprovedOffers } from "./dashboard/PreApprovedOffers";
 import { ProductMarketplace } from "./dashboard/ProductMarketplace";
+import { InsuranceOverviewCards } from "./dashboard/InsuranceOverviewCards";
 import { AppLayout } from "./AppLayout";
 import { PageTransition } from "./PageTransition";
+import { mockEmployeeInsuranceSnapshot } from "@/domain/insurance/mock";
 
 interface DashboardProps {
   onLogout: () => void;
@@ -11,16 +13,7 @@ interface DashboardProps {
 }
 
 export const Dashboard: React.FC<DashboardProps> = ({ onLogout, onNavigate }) => {
-  const [chatExpanded, setChatExpanded] = useState(false);
-
-  // Mock user data - in real app, this would come from API
-  const userData = {
-    name: "Rahul Sharma",
-    company: "Tech Corp India",
-    employeeId: "EMP12345",
-    salary: 850000,
-    tenure: 3.5, // years
-  };
+  const snapshot = mockEmployeeInsuranceSnapshot;
 
   return (
     <AppLayout 
@@ -33,19 +26,22 @@ export const Dashboard: React.FC<DashboardProps> = ({ onLogout, onNavigate }) =>
           <div className="space-y-8">
             {/* AI Hero Section */}
             <AIHeroSection 
-              userName={userData.name}
-              onOpenChat={() => setChatExpanded(true)}
+              userName={snapshot.employeeName}
+              onOpenChat={() => onNavigate?.('agent')}
               onNavigate={onNavigate}
             />
 
-            {/* Overview: stack Pre-approved Offers */}
-            <div className="space-y-6">
-              <section>
-                <PreApprovedOffers />
-              </section>
-            </div>
+            {/* Overview Cards */}
+            <section>
+              <InsuranceOverviewCards snapshot={snapshot} onNavigate={onNavigate} />
+            </section>
 
-            {/* Product Marketplace */}
+            {/* Recommended Plans */}
+            <section>
+              <PreApprovedOffers />
+            </section>
+
+            {/* Insurance Catalog */}
             <section>
               <ProductMarketplace />
             </section>

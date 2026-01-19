@@ -36,14 +36,14 @@ export const HRContent: React.FC<HRContentProps> = ({ activeTab, onTabChange }) 
   const [statusFilter, setStatusFilter] = useState<string>('all');
   const [scoreFilter, setScoreFilter] = useState<string>('all');
   const [dataPoints, setDataPoints] = useState<DataPoint[]>([
-    { id: 'name', label: 'Employee Name', description: 'Full name of the employee', category: 'basic', required: true, enabled: true },
+    { id: 'name', label: 'Member Name', description: 'Full name of the employee/member', category: 'basic', required: true, enabled: true },
     { id: 'email', label: 'Email Address', description: 'Work email address', category: 'basic', required: true, enabled: true },
-    { id: 'empId', label: 'Employee ID', description: 'Unique employee identifier', category: 'basic', required: true, enabled: true },
+    { id: 'empId', label: 'Member ID', description: 'Unique employee identifier', category: 'basic', required: true, enabled: true },
     { id: 'department', label: 'Department', description: 'Employee department/team', category: 'basic', required: true, enabled: true },
-    { id: 'salary', label: 'Salary Information', description: 'Current compensation details', category: 'financial', required: false, enabled: true },
-    { id: 'tenure', label: 'Tenure', description: 'Years of service', category: 'basic', required: false, enabled: true },
-    { id: 'performance', label: 'Performance Rating', description: 'Latest performance score', category: 'performance', required: false, enabled: false },
-    { id: 'bonus', label: 'Bonus/Incentive', description: 'Variable pay information', category: 'financial', required: false, enabled: false },
+    { id: 'salary', label: 'Sum Insured Band', description: 'Used to determine plan eligibility bands', category: 'financial', required: false, enabled: true },
+    { id: 'tenure', label: 'Employment Tenure', description: 'Years of service (if used in eligibility)', category: 'basic', required: false, enabled: true },
+    { id: 'performance', label: 'Wellness Score (optional)', description: 'If you run wellness programs', category: 'performance', required: false, enabled: false },
+    { id: 'bonus', label: 'Dependents Count (optional)', description: 'For family coverage planning', category: 'financial', required: false, enabled: false },
   ]);
 
   // Ensure switching back to Employees tab shows the list, not the detail page
@@ -56,14 +56,14 @@ export const HRContent: React.FC<HRContentProps> = ({ activeTab, onTabChange }) 
 
   // Mock HR data - only shown when setup is complete
   const stats = {
-    totalEmployees: 1247,
-    activeProducts: 3891,
-    avgFinScore: 76,
-    monthlyDisbursals: '₹2.3Cr',
-    adoptionRate: 68,
-    monthlyGrowth: 12,
-    activeLoans: 562,
-    totalDisbursed: '₹45.8Cr'
+    totalMembers: 1247,
+    activePolicies: 2149,
+    avgWellnessScore: 74,
+    claimsPaidMonth: "₹38.4L",
+    enrollmentRate: 72,
+    monthlyGrowth: 6,
+    openClaims: 84,
+    premiumBooked: "₹1.9Cr",
   };
 
   // Generate 1247 employees with realistic data including all details
@@ -95,11 +95,11 @@ export const HRContent: React.FC<HRContentProps> = ({ activeTab, onTabChange }) 
       const joiningDate = new Date(2015 + Math.floor(Math.random() * 9), Math.floor(Math.random() * 12), Math.floor(Math.random() * 28) + 1);
       
       const activeProductsList = [
-        products >= 1 ? 'Kotak 811 Salary Account' : null,
-        products >= 2 ? 'Kotak 811 Debit Card' : null,
-        products >= 3 ? 'Kotak 811 Personal Loan' : null,
-        products >= 4 ? '811 Super Credit Card' : null,
-        products >= 5 ? 'Kotak 811 Health' : null,
+        products >= 1 ? 'Group Health (Base)' : null,
+        products >= 2 ? 'GPA (Accident)' : null,
+        products >= 3 ? 'Annual Check-up' : null,
+        products >= 4 ? 'Super Top-up' : null,
+        products >= 5 ? 'Critical Illness Rider' : null,
       ].filter(Boolean);
       
       employees.push({
@@ -132,59 +132,59 @@ export const HRContent: React.FC<HRContentProps> = ({ activeTab, onTabChange }) 
   const [benefits, setBenefits] = useState([
     {
       id: 1,
-      name: 'Kotak 811 Salary Account',
-      description: 'Zero-balance digital salary account with full mobile banking.',
-      category: 'Accounts',
+      name: 'Group Health Insurance (Base)',
+      description: 'Company-sponsored base cover for employees and eligible dependents.',
+      category: 'Health',
       enabled: true,
-      eligibility: 'Kotak 811 salary credit for 3 months',
-      utilizationRate: 62,
-      totalUsers: 780
+      eligibility: 'All full-time employees',
+      utilizationRate: 78,
+      totalUsers: 972
     },
     {
       id: 2,
-      name: 'Kotak 811 Personal Loan',
-      description: 'Instant, paperless personal loan for salaried employees.',
-      category: 'Loans',
+      name: 'Super Top-up (₹10L)',
+      description: 'Optional top-up cover for higher hospitalization protection.',
+      category: 'Health',
       enabled: true,
-      eligibility: 'Active Kotak 811 salary account',
-      utilizationRate: 45,
-      totalUsers: 562
-    },
-    {
-      id: 3,
-      name: '811 Super Credit Card',
-      description: 'Lifetime-free secured credit card to build credit.',
-      category: 'Cards',
-      enabled: true,
-      eligibility: 'Kotak 811 salary credit and minimum vintage',
-      utilizationRate: 68,
-      totalUsers: 847
-    },
-    {
-      id: 4,
-      name: 'Kotak 811 Health',
-      description: 'Health and accident cover linked to Kotak accounts.',
-      category: 'Benefits',
-      enabled: true,
-      eligibility: 'All full-time employees',
-      utilizationRate: 89,
-      totalUsers: 1109
-    },
-    {
-      id: 5,
-      name: 'Kotak Wealth Advisory',
-      description: 'Investment plans, SIPs, and goal-based advisory.',
-      category: 'Wealth',
-      enabled: true,
-      eligibility: 'Employees eligible for reimbursements',
+      eligibility: 'Employees enrolled in base plan',
       utilizationRate: 34,
       totalUsers: 424
     },
     {
+      id: 3,
+      name: 'Group Personal Accident (GPA)',
+      description: 'Accidental death and disability cover for employees.',
+      category: 'Accident',
+      enabled: true,
+      eligibility: 'All employees',
+      utilizationRate: 92,
+      totalUsers: 1147
+    },
+    {
+      id: 4,
+      name: 'Critical Illness Rider',
+      description: 'Optional lump-sum payout on diagnosis of covered critical illnesses.',
+      category: 'Riders',
+      enabled: true,
+      eligibility: 'Opt-in during enrollment window',
+      utilizationRate: 18,
+      totalUsers: 221
+    },
+    {
+      id: 5,
+      name: 'Annual Health Check-up',
+      description: 'Preventive check-up benefit to encourage healthier outcomes.',
+      category: 'Wellness',
+      enabled: true,
+      eligibility: 'Included for all enrolled members',
+      utilizationRate: 56,
+      totalUsers: 698
+    },
+    {
       id: 6,
-      name: 'Kotak 811 Debit Card',
-      description: 'Virtual + physical card for daily spends.',
-      category: 'Cards',
+      name: 'Dental & Vision Add-on',
+      description: 'Optional outpatient benefit package (where applicable).',
+      category: 'Wellness',
       enabled: false,
       eligibility: 'All employees',
       utilizationRate: 0,
@@ -270,8 +270,8 @@ export const HRContent: React.FC<HRContentProps> = ({ activeTab, onTabChange }) 
             <div className="w-16 h-16 bg-gradient-to-br from-[hsl(var(--primary))] to-blue-700 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
               <Building2 className="w-8 h-8 text-white" />
             </div>
-            <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Welcome to HR Portal</h1>
-            <p className="text-sm text-gray-600 dark:text-gray-400">Let's connect your HRMS to get started</p>
+            <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Welcome to Benefits Admin</h1>
+            <p className="text-sm text-gray-600 dark:text-gray-400">Connect HRMS to manage insurance enrollment and wellness</p>
           </div>
 
           {/* Progress Indicator */}
@@ -669,9 +669,9 @@ export const HRContent: React.FC<HRContentProps> = ({ activeTab, onTabChange }) 
                 HRMS Not Connected
               </h3>
               <p className="text-gray-600 dark:text-gray-400 mb-6">
-                {activeTab === 'overview' && 'Connect your HRMS to view analytics, track metrics, and manage your organization.'}
-                {activeTab === 'employees' && 'Connect your HRMS to import and manage employee data.'}
-                {activeTab === 'benefits' && 'Connect your HRMS to configure and manage employee benefits.'}
+                {activeTab === 'overview' && 'Connect HRMS to view insights, track claims/utilization, and manage plans.'}
+                {activeTab === 'employees' && 'Connect HRMS to import the member roster and manage enrollment.'}
+                {activeTab === 'benefits' && 'Connect HRMS to configure insurance plans and eligibility.'}
               </p>
               <Button onClick={startSetup} size="lg">
                 <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -688,8 +688,8 @@ export const HRContent: React.FC<HRContentProps> = ({ activeTab, onTabChange }) 
       {/* Header with Sync Button */}
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-white">HR Portal</h1>
-              <p className="text-gray-600 dark:text-gray-400 mt-1">Manage employee benefits and financial products</p>
+          <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Benefits & Wellness Admin</h1>
+              <p className="text-gray-600 dark:text-gray-400 mt-1">Manage plans, enrollment, and claims insights</p>
         </div>
         <div className="flex items-center space-x-4">
             <Badge className="bg-green-100 text-green-700 dark:bg-green-900/30 border-green-200">
@@ -708,10 +708,10 @@ export const HRContent: React.FC<HRContentProps> = ({ activeTab, onTabChange }) 
              <div className="flex flex-col gap-6">
                <Card className="p-6 flex-1">
                  <div className="flex items-center justify-between mb-2">
-                   <p className="text-sm text-gray-600 dark:text-gray-400">Total Employees</p>
+                   <p className="text-sm text-gray-600 dark:text-gray-400">Total Members</p>
                    <Users className="w-5 h-5 text-blue-600" />
                  </div>
-                 <p className="text-3xl font-bold text-gray-900 dark:text-white">{stats.totalEmployees.toLocaleString()}</p>
+                 <p className="text-3xl font-bold text-gray-900 dark:text-white">{stats.totalMembers.toLocaleString()}</p>
                  <div className="flex items-center mt-2 text-xs text-green-600">
                    <TrendingUp className="w-3 h-3 mr-1" />
                    <span>+{stats.monthlyGrowth}% this month</span>
@@ -720,27 +720,27 @@ export const HRContent: React.FC<HRContentProps> = ({ activeTab, onTabChange }) 
 
                <Card className="p-6 flex-1">
                  <div className="flex items-center justify-between mb-2">
-                   <p className="text-sm text-gray-600 dark:text-gray-400">Active Products</p>
+                   <p className="text-sm text-gray-600 dark:text-gray-400">Active Policies</p>
                    <CreditCard className="w-5 h-5 text-purple-600" />
                  </div>
-                 <p className="text-3xl font-bold text-gray-900 dark:text-white">{stats.activeProducts.toLocaleString()}</p>
-                 <p className="text-xs text-gray-500 mt-2">{stats.activeLoans} active loans</p>
+                 <p className="text-3xl font-bold text-gray-900 dark:text-white">{stats.activePolicies.toLocaleString()}</p>
+                 <p className="text-xs text-gray-500 mt-2">{stats.openClaims} open claims</p>
                </Card>
              </div>
 
              {/* Product Adoption Chart - Takes 2 columns */}
              <Card className="p-6 lg:col-span-2">
                <div className="flex items-center justify-between mb-4">
-                 <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Product Adoption Rate</h3>
+                 <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Enrollment & Utilization</h3>
                  <BarChart3 className="w-5 h-5 text-gray-400" />
                </div>
                <div className="space-y-4">
                  {[
-                   { name: 'Kotak 811 Salary Account', value: 62, employees: 780, color: 'bg-blue-500' },
-                   { name: '811 Super Credit Card', value: 68, employees: 847, color: 'bg-purple-500' },
-                   { name: 'Kotak 811 Personal Loan', value: 45, employees: 562, color: 'bg-emerald-500' },
-                   { name: 'Kotak 811 Health', value: 89, employees: 1109, color: 'bg-orange-500' },
-                   { name: 'Kotak Wealth Advisory', value: 34, employees: 424, color: 'bg-pink-500' },
+                   { name: 'Group Health (Base)', value: 78, employees: 972, color: 'bg-blue-500' },
+                   { name: 'GPA (Accident)', value: 92, employees: 1147, color: 'bg-purple-500' },
+                   { name: 'Super Top-up', value: 34, employees: 424, color: 'bg-emerald-500' },
+                   { name: 'Annual Check-up', value: 56, employees: 698, color: 'bg-orange-500' },
+                   { name: 'Critical Illness Rider', value: 18, employees: 221, color: 'bg-pink-500' },
                  ].map((item, idx) => (
                    <div key={idx}>
                      <div className="flex items-center justify-between text-sm mb-2">
@@ -766,8 +766,8 @@ export const HRContent: React.FC<HRContentProps> = ({ activeTab, onTabChange }) 
               <div className="space-y-3">
                {[
                  { action: '15 new employees onboarded', time: '2h ago', icon: Users },
-                 { action: 'Kotak 811 salary account opened for Rajesh K.', time: '5h ago', icon: Building2 },
-                 { action: 'Kotak Life benefit plan renewed for ACME Corp', time: '1d ago', icon: CreditCard },
+                 { action: 'Enrollment window opened for Tech Corp India', time: '5h ago', icon: Building2 },
+                 { action: 'Group health plan renewed for ACME Corp', time: '1d ago', icon: CreditCard },
                  { action: 'HRMS data synced successfully', time: '2d ago', icon: BarChart3 },
                ].map((activity, idx) => {
                  const Icon = activity.icon;
@@ -889,18 +889,18 @@ export const HRContent: React.FC<HRContentProps> = ({ activeTab, onTabChange }) 
             </div>
           </Card>
 
-          {/* Employee Table */}
+          {/* Member Table */}
           <Card className="overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full">
                 <thead className="bg-gray-50 dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
                   <tr>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Employee</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Member</th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Department</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Salary</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Sum Insured</th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Tenure</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Fin. Score</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Products</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Wellness</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Plans</th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Status</th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Actions</th>
                   </tr>
@@ -951,8 +951,8 @@ export const HRContent: React.FC<HRContentProps> = ({ activeTab, onTabChange }) 
       {activeTab === 'benefits' && (
         <div className="space-y-6">
           <div>
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Employee Benefits</h2>
-            <p className="text-gray-600 dark:text-gray-400 mt-1">Manage financial products and benefits for your employees</p>
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Plans</h2>
+            <p className="text-gray-600 dark:text-gray-400 mt-1">Enable/disable plans and manage eligibility at a high level</p>
           </div>
 
           <div className="grid md:grid-cols-2 gap-6">

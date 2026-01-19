@@ -1,15 +1,14 @@
-# Kotak811 for enterprises
+# Insurance Wellness for Corporates
 
-A corporate-branded, unified digital hub where employees can access banking and financial services seamlessly within their work ecosystem. Built for **Kotak811 + Tartan** partnership.
+A corporate-branded, unified hub where employees can **understand coverage, manage claims, and engage in wellness programs**—and where HR and Sales teams can **administer plans and monitor adoption**.
 
 ## 🎯 Overview
 
 This platform provides:
-- **AI-Centric Experience**: FinAgent (AI Financial Agent) for personalized recommendations
-- **Hyper-Personalization**: Products based on salary, tenure, and company policies
-- **Pre-approved Offers**: Credit cards, loans, insurance
-- **Goal-Based Planning**: Help employees achieve life goals
-- **HR Management**: Benefits administration and approval workflows
+- **Employee Experience**: Coverage overview, policies, claims tracking, wellness nudges
+- **Insurance Concierge**: Guided help for claims, dependents, and top-ups (prototype)
+- **HR Admin**: HRMS connection (mock), member roster, plan controls (WIP)
+- **Sales Portal**: Corporate onboarding + portfolio analytics (WIP)
 
 ## 🚀 Getting Started
 
@@ -29,22 +28,17 @@ The app will start on `http://localhost:5173`
 ## 📱 Pages & Navigation
 
 ### Employee Interface
-1. **Login Page** (`/`)
-   - Mobile OTP authentication
-   - Geographic branding on left
+1. **Overview** (`#dashboard`)
+   - Coverage snapshot + claims summary
+   - Recommended coverage upgrades (plans/riders)
+   - Insurance catalog (plan browsing)
 
-2. **Dashboard** (after login)
-   - 80/20 split layout
-   - FinAgent AI sidebar
-   - Financial health score
-   - Pre-approved offers
-   - Goal-based journeys
-   - Product marketplace
+2. **Policies & Claims** (`#orders`)
+   - Policies list (members, validity, e-card/download placeholders)
+   - Claims list with progress + next actions
 
-3. **My Orders** (via navigation button)
-   - Active products (credit cards, insurance, etc.)
-   - Application history
-   - Track status of applications
+3. **Insurance Concierge** (`#agent`)
+   - Guided help for common insurance tasks (prototype)
 
 ### HR Portal
 **Note**: The HR Portal is a separate interface for HR administrators (role-based access).
@@ -54,18 +48,17 @@ The app will start on `http://localhost:5173`
 - Or append `#hr` to your current URL
 - The HR portal will auto-authenticate (separate role in production)
 
-**HR Features**:
-- Overview dashboard with company metrics
-- Employee directory with HRMS sync
-- Benefits management (enable/disable products)
-- Approval queue for pending applications
+**HR Features (WIP)**:
+- HRMS connection + member roster (mock)
+- Plan administration & enrollment flows (in progress)
+- Claims/utilization insights (planned)
 
 ## 🎨 Design System
 
 - **Framework**: React + TypeScript + Vite
 - **Styling**: Tailwind CSS + shadcn/ui
 - **Font**: Plus Jakarta Sans
-- **Colors**: Kotak811 theme
+- **Colors**: Brand theme
 - **Components**: shadcn/ui (Button, Card, Badge, Input, etc.)
 
 ## 📂 Project Structure
@@ -80,7 +73,7 @@ src/
 │   ├── ui/                       # shadcn/ui components
 │   └── dashboard/                # Dashboard components
 ├── App.tsx                       # Main app router
-├── index.css                     # Global styles + Kotak811 theme
+├── index.css                     # Global styles + brand theme
 └── main.tsx                      # Entry point
 ```
 
@@ -103,32 +96,27 @@ See `PROJECT_DIRECTIONS.md` for comprehensive documentation including:
 
 ## 🎯 Key Features
 
-### FinAgent (AI Agent)
-- Smart pre-configured actions
-- Step-by-step thinking visualization
-- Personalized responses based on employee profile
-- Natural language interface
+### Insurance Concierge (prototype)
+- Smart pre-configured actions (claims, dependents, top-ups)
+- Guided checklists and next steps
+- Mocked responses (no backend yet)
 
-### Hyper-Personalization
-- All recommendations based on salary, tenure, financial score
-- Dynamic interest rates
-- Tailored product suggestions
+### Plan discovery & enrollment (prototype)
+- Recommended upgrades (top-ups, riders)
+- Catalog browsing by category
 
-### HR Management
-- Employee directory with sync
-- Benefits administration
-- Approval workflows
-- Analytics dashboard
+### Corporate administration (WIP)
+- HR admin portal
+- Sales portal for onboarding & portfolio
 
 ## 🚀 Future Enhancements
 
 - Real API integration
 - Role-based authentication
-- Document upload & verification
-- Real HRMS sync
-- Bank account linking
-- Mobile app
+- Claims document upload + workflows
+- Real HRMS sync + enrollment rules engine
+- Policy servicing (endorsements, dependents, renewals)
 
 ---
 
-**Built with ❤️ for Kotak811 x Tartan**
+**Prototype revamp in progress: Corporate Insurance Wellness**

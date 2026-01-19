@@ -36,10 +36,10 @@ export const CRMContent: React.FC<CRMContentProps> = ({ activeTab, onTabChange }
 
   // Mock Data
   const corporates = [
-    { id: 'CORP001', name: 'Tech Corp India', industry: 'Technology', employees: 15, activeProducts: 58, productPenetration: 78, location: 'Bangalore', since: '2019', topProducts: ['Credit Cards', 'Personal Loans', 'Insurance'] },
-    { id: 'CORP002', name: 'Global Finance Ltd', industry: 'Finance', employees: 12, activeProducts: 42, productPenetration: 62, location: 'Mumbai', since: '2020', topProducts: ['Home Loans', 'Credit Cards', 'Investment'] },
-    { id: 'CORP003', name: 'HealthCare Plus', industry: 'Healthcare', employees: 10, activeProducts: 35, productPenetration: 67, location: 'Delhi', since: '2021', topProducts: ['Insurance', 'Personal Loans', 'Credit Cards'] },
-    { id: 'CORP004', name: 'EduTech Solutions', industry: 'Education', employees: 8, activeProducts: 28, productPenetration: 69, location: 'Pune', since: '2022', topProducts: ['Credit Cards', 'FDs', 'Insurance'] },
+    { id: 'CORP001', name: 'Tech Corp India', industry: 'Technology', employees: 15, activeProducts: 58, productPenetration: 78, location: 'Bangalore', since: '2019', topProducts: ['Group Health', 'GPA', 'Super Top-up'] },
+    { id: 'CORP002', name: 'Global Finance Ltd', industry: 'Finance', employees: 12, activeProducts: 42, productPenetration: 62, location: 'Mumbai', since: '2020', topProducts: ['Group Health', 'Critical Illness', 'Check-ups'] },
+    { id: 'CORP003', name: 'HealthCare Plus', industry: 'Healthcare', employees: 10, activeProducts: 35, productPenetration: 67, location: 'Delhi', since: '2021', topProducts: ['Group Health', 'GPA', 'Wellness'] },
+    { id: 'CORP004', name: 'EduTech Solutions', industry: 'Education', employees: 8, activeProducts: 28, productPenetration: 69, location: 'Pune', since: '2022', topProducts: ['Group Health', 'Super Top-up', 'Wellness'] },
   ];
 
   // Expanded employees list with realistic Indian names
@@ -94,11 +94,11 @@ export const CRMContent: React.FC<CRMContentProps> = ({ activeTab, onTabChange }
     { corpId: 'CORP004', corpName: 'EduTech Solutions', name: 'Prerna Mishra', designation: 'UI Designer', department: 'Design', salary: 650000, tenure: 2.0, creditScore: 71, products: 2, lastActive: '8 hours ago' },
   ];
 
-  // Repeat the employees to show a long list (70+ employees)
-  const banks = ['Kotak811', 'ICICI Bank', 'State Bank of India', 'Axis Bank', 'Kotak Mahindra Bank'];
+  // Repeat the employees to show a long list (70+ members)
+  const enrollmentStatuses = ['Enrolled', 'Invite pending', 'Not enrolled', 'Enrollment started', 'Needs documents'];
   const baseWithSalaryAccounts = baseEmployees.map((emp, idx) => ({
     ...emp,
-    salaryAccountBank: banks[idx % banks.length],
+    salaryAccountBank: enrollmentStatuses[idx % enrollmentStatuses.length],
   }));
   const allEmployees = [
     ...baseWithSalaryAccounts.map((emp, idx) => ({ ...emp, id: `EMP${String(idx + 1).padStart(3, '0')}` })),
@@ -108,18 +108,18 @@ export const CRMContent: React.FC<CRMContentProps> = ({ activeTab, onTabChange }
   const employeeDetails: Record<string, any> = {
     'EMP001': {
       products: [
-        { id: 'P1', name: 'Platinum Credit Card', type: 'Credit Card', status: 'Active', detail: '₹5L limit', since: 'Jan 2023' },
-        { id: 'P2', name: 'Personal Loan', type: 'Loan', status: 'Active', detail: '₹8L • ₹18,450/mo', since: 'Mar 2023' },
-        { id: 'P3', name: 'Health Insurance', type: 'Insurance', status: 'Active', detail: '₹10L coverage', since: 'Jan 2022' },
+        { id: 'P1', name: 'Group Health Insurance (Base)', type: 'Health', status: 'Active', detail: '₹5L family floater', since: 'Apr 2024' },
+        { id: 'P2', name: 'Group Personal Accident (GPA)', type: 'Accident', status: 'Active', detail: '₹25L cover', since: 'Apr 2024' },
+        { id: 'P3', name: 'Super Top-up', type: 'Health', status: 'Optional', detail: '₹10L top-up', since: '—' },
       ],
       applications: [
-        { id: 'A1', product: 'Home Loan', amount: '₹35L', appliedOn: '2 days ago', status: 'Under Review', stage: 'Document Verification' },
-        { id: 'A2', product: 'Investment Plan', amount: '₹2L', appliedOn: '1 week ago', status: 'Approved', stage: 'Completed' },
+        { id: 'A1', product: 'Reimbursement Claim', amount: '₹34,280', appliedOn: '2 days ago', status: 'Under Review', stage: 'Medical Review' },
+        { id: 'A2', product: 'Dependent Enrollment', amount: 'Spouse', appliedOn: '1 week ago', status: 'Approved', stage: 'Completed' },
       ],
       approvals: [
-        { id: 'AP1', product: 'Platinum Credit Card', date: 'Jan 15, 2023', decision: 'Approved', detail: '₹5L limit' },
-        { id: 'AP2', product: 'Personal Loan', date: 'Mar 10, 2023', decision: 'Approved', detail: '₹8L' },
-        { id: 'AP3', product: 'Gold Credit Card', date: 'Dec 20, 2022', decision: 'Rejected', detail: 'Credit score below threshold' },
+        { id: 'AP1', product: 'Cashless Pre-auth', date: 'Aug 03, 2024', decision: 'Approved', detail: 'Settled ₹1.12L' },
+        { id: 'AP2', product: 'Dependent Enrollment', date: 'Jul 18, 2024', decision: 'Approved', detail: 'Spouse added' },
+        { id: 'AP3', product: 'Top-up Enrollment', date: 'Jun 20, 2024', decision: 'Rejected', detail: 'Outside enrollment window' },
       ],
     },
   };
@@ -138,67 +138,67 @@ export const CRMContent: React.FC<CRMContentProps> = ({ activeTab, onTabChange }
   }>>([
     { 
       id: 'R1',
-      name: 'Kotak 811 Salary Account',
-      type: 'Account',
-      tier: 'Salary Program',
-      icon: '🏦',
+      name: 'Group Health Insurance (Base)',
+      type: 'Health',
+      tier: 'Base',
+      icon: '🛡️',
       gradient: 'from-primary to-primary/80',
       eligible: 1247,
-      approvalRate: 96, 
-      criteria: ['Corporate employee', 'Salary credit via Kotak 811', 'KYC completed'], 
-      benefits: ['Zero-balance salary account', 'Virtual debit card & UPI', 'Exclusive corporate offers'] 
+      approvalRate: 78,
+      criteria: ['All full-time employees', 'Eligible dependents as per policy', 'Active employment'], 
+      benefits: ['Cashless hospitalization', 'Pre/post hospitalization cover', 'Network hospitals access'] 
     },
     { 
       id: 'R2',
-      name: 'Kotak 811 Personal Loan',
-      type: 'Loan',
-      tier: 'Preferred',
-      icon: '💰',
+      name: 'Super Top-up (₹10L)',
+      type: 'Health',
+      tier: 'Optional',
+      icon: '➕',
       gradient: 'from-green-500 to-emerald-600',
       eligible: 892,
-      approvalRate: 87,
-      criteria: ['Active Kotak 811 salary account', 'Salary ≥ ₹3L', 'Credit Score ≥ 650'],
-      benefits: ['Preferential interest rates', 'Quick, paperless journey', 'Tenure 12–60 months'] 
+      approvalRate: 34,
+      criteria: ['Enrolled in base plan', 'Opt-in during enrollment window', 'Family floater option'],
+      benefits: ['Higher sum insured', 'Protects against large bills', 'Cashless where applicable'] 
     },
     { 
       id: 'R3',
-      name: '811 Super Credit Card',
-      type: 'Credit Card',
-      tier: 'Corporate Program',
-      icon: '💳',
+      name: 'Group Personal Accident (GPA)',
+      type: 'Accident',
+      tier: 'Base',
+      icon: '🚑',
       gradient: 'from-yellow-500 to-orange-500',
       eligible: 567,
       approvalRate: 92,
-      criteria: ['Salary ≥ ₹5L', 'Kotak 811 salary credit', 'Minimum 6 months vintage'],
-      benefits: ['Cashback & travel rewards', 'Simplified KYC for employees', 'Auto-debit from salary account'] 
+      criteria: ['All employees', 'Active employment'],
+      benefits: ['Accidental death & disability cover', 'Fast-track claim checklist', 'Hospital cash add-on (optional)'] 
     },
     { 
       id: 'R4',
-      name: 'Kotak 811 Health',
-      type: 'Insurance',
-      tier: 'Benefits',
+      name: 'Critical Illness Rider (₹20L)',
+      type: 'Rider',
+      tier: 'Optional',
       icon: '🛡️',
       gradient: 'from-primary to-primary/80',
       eligible: 420,
-      approvalRate: 90,
-      criteria: ['Eligible for allowances', 'Corporate approval', 'Active employment'],
-      benefits: ['Health and accident cover', 'Linked to Kotak accounts', 'Real-time tracking for employees'] 
+      approvalRate: 18,
+      criteria: ['Opt-in during enrollment window', 'Eligibility bands apply', 'Active employment'],
+      benefits: ['Lump-sum payout on diagnosis', 'Simple documentation', 'Second opinion (where applicable)'] 
     },
   ]);
   const [isAddingProduct, setIsAddingProduct] = useState(false);
-  const [newProductForm, setNewProductForm] = useState({ name: '', type: 'Credit Card', tier: 'Standard', criteria: '', benefits: '' });
+  const [newProductForm, setNewProductForm] = useState({ name: '', type: 'Health', tier: 'Optional', criteria: '', benefits: '' });
   const [editingProductId, setEditingProductId] = useState<string | null>(null);
   const [editForm, setEditForm] = useState<{ criteria: string[]; benefits: string[] }>({ criteria: [], benefits: [] });
   const [statusByEmpId, setStatusByEmpId] = useState<Record<string, string>>({});
-  const generateSignupLink = (empId: string) => `https://kotak811.com/salary-account?emp=${empId}`;
+  const generateSignupLink = (empId: string) => `https://insurance.example.com/enroll?member=${empId}`;
   const markStatus = (empId: string, status: string) => {
     setStatusByEmpId(prev => ({ ...prev, [empId]: status }));
   };
   const handleInviteSMS = (emp: any) => {
-    markStatus(emp.id, 'Invite Sent');
+    markStatus(emp.id, 'Enrollment invite sent');
   };
   const handleInviteEmail = (emp: any) => {
-    markStatus(emp.id, 'Invite Sent');
+    markStatus(emp.id, 'Enrollment invite sent');
   };
   const handleCopyLink = async (emp: any) => {
     const link = generateSignupLink(emp.id);
@@ -210,7 +210,7 @@ export const CRMContent: React.FC<CRMContentProps> = ({ activeTab, onTabChange }
     }
   };
   const handleScheduleKYC = (emp: any) => {
-    markStatus(emp.id, 'KYC Scheduled');
+    markStatus(emp.id, 'Call scheduled');
   };
 
   const handleAnalyticsQuery = async () => {
@@ -219,88 +219,75 @@ export const CRMContent: React.FC<CRMContentProps> = ({ activeTab, onTabChange }
     
     const query = analyticsQuery.toLowerCase();
     
-    // Credit card applications - weekly
-    if (query.includes('credit card') && (query.includes('week') || query.includes('this week'))) {
+    // Enrollment / adoption
+    if ((query.includes('enrollment') || query.includes('adoption')) && (query.includes('month') || query.includes('this month'))) {
       setAnalyticsResult({
         query: analyticsQuery,
-        summary: '127 credit card applications submitted this week',
+        summary: 'Enrollment rate is 72% across active accounts this month',
         metrics: [
-          { label: 'Total Submitted', value: '127' },
-          { label: 'Approved', value: '108', percentage: 85 },
-          { label: 'Under Review', value: '14', percentage: 11 },
-          { label: 'Rejected', value: '5', percentage: 4 },
+          { label: 'Enrollment Rate', value: '72%', percentage: 72 },
+          { label: 'Enrolled Members', value: '912' },
+          { label: 'Invites Pending', value: '187', percentage: 20 },
         ],
-        topCorporate: 'Tech Corp India (54 applications)',
-        recommendation: 'Strong week for credit card applications. Tech Corp India leads with 54 applications. Approval rate is healthy at 85%. Consider promoting premium cards to high-earning employees in Global Finance Ltd.'
-      });
-    } 
-    // Loan approval rates across corporates
-    else if (query.includes('loan') && query.includes('approval') && query.includes('corporate')) {
-      setAnalyticsResult({
-        query: analyticsQuery,
-        summary: 'Loan approval rates vary by corporate segment',
-        metrics: [
-          { label: 'Tech Corp India', value: '89%', percentage: 89 },
-          { label: 'Global Finance Ltd', value: '92%', percentage: 92 },
-          { label: 'HealthCare Plus', value: '87%', percentage: 87 },
-          { label: 'EduTech Solutions', value: '84%', percentage: 84 },
-        ],
-        topCorporate: 'Global Finance Ltd (92% approval rate)',
-        recommendation: 'Global Finance Ltd has the highest approval rate at 92% due to higher average salaries and credit scores. EduTech Solutions at 84% needs attention - consider revising eligibility criteria or providing financial literacy programs.'
+        topCorporate: 'Tech Corp India (78% enrollment)',
+        recommendation: 'Enrollment is healthy overall. Focus on reducing pending invites via HR-driven nudges and a 2-week open enrollment window for EduTech Solutions.'
       });
     }
-    // Portfolio growth trends - quarterly
-    else if (query.includes('portfolio') && query.includes('growth') && (query.includes('quarter') || query.includes('last quarter'))) {
+    // Claims ratio / loss ratio
+    else if (query.includes('claims') && (query.includes('ratio') || query.includes('loss'))) {
       setAnalyticsResult({
         query: analyticsQuery,
-        summary: 'Strong portfolio growth of 18% in Q3 2024',
+        summary: 'Claims ratio is stable, with one segment showing higher utilization',
         metrics: [
-          { label: 'New Products Sold', value: '1,247' },
-          { label: 'Revenue Growth', value: '+18%', percentage: 118 },
-          { label: 'Customer Satisfaction', value: '4.6/5', percentage: 92 },
-          { label: 'Portfolio Value', value: '₹42.8Cr' },
+          { label: 'Loss Ratio', value: '64%', percentage: 64 },
+          { label: 'Open Claims', value: '84' },
+          { label: 'Avg TAT', value: '4.2 days', percentage: 70 },
         ],
-        topCorporate: 'Tech Corp India (₹18.2Cr contribution)',
-        recommendation: 'Exceptional quarter with 18% growth. Tech Corp leads with ₹18.2Cr contribution. Personal loans and credit cards drove 65% of new sales. Focus on insurance and investment products for Q4 to diversify portfolio mix.'
+        topCorporate: 'HealthCare Plus (higher utilization)',
+        recommendation: 'HealthCare Plus shows higher utilization. Recommend targeted wellness campaigns (check-ups + chronic care) and network hospital steering to control trend.'
       });
     }
-    // Default fallback for other queries
-    else if (query.includes('card') || query.includes('credit')) {
+    // Renewal readiness
+    else if (query.includes('renewal') || query.includes('renewals')) {
       setAnalyticsResult({
         query: analyticsQuery,
-        summary: '386 total credit card applications this month',
+        summary: '2 accounts are renewal-ready; 1 needs action on claims trend',
         metrics: [
-          { label: 'Total Apps', value: '386' },
-          { label: 'Approved', value: '329', percentage: 85 },
-          { label: 'Rejected', value: '57', percentage: 15 },
+          { label: 'Renewals in 60d', value: '2' },
+          { label: 'At-risk Accounts', value: '1', percentage: 50 },
+          { label: 'Pricing Uplift', value: '+6%', percentage: 106 },
         ],
-        topCorporate: 'Tech Corp India (164 applications)',
-        recommendation: 'Strong month for credit card acquisitions. 85% approval rate is above industry average. Focus on converting rejected applications through financial counseling or alternative products.'
+        topCorporate: 'Global Finance Ltd (renewal-ready)',
+        recommendation: 'Prepare renewal packs with claims narrative, wellness participation, and recommended plan adjustments. For the at-risk account, propose SI banding and wellness incentives.'
       });
-    } else if (query.includes('loan')) {
+    }
+    // Premium / portfolio size
+    else if (query.includes('premium') || query.includes('portfolio')) {
       setAnalyticsResult({
         query: analyticsQuery,
-        summary: '234 loan applications this month',
+        summary: 'Portfolio is tracking ₹1.9Cr premium with improving engagement',
         metrics: [
-          { label: 'Total Apps', value: '234' },
-          { label: 'Approved', value: '204', percentage: 87 },
-          { label: 'Rejected', value: '30', percentage: 13 },
+          { label: 'Premium Booked', value: '₹1.9Cr' },
+          { label: 'Active Policies', value: corporates.reduce((sum, c) => sum + c.activeProducts, 0).toString() },
+          { label: 'Avg Enrollment', value: Math.round(corporates.reduce((sum, c) => sum + c.productPenetration, 0) / corporates.length) + '%', percentage: Math.round(corporates.reduce((sum, c) => sum + c.productPenetration, 0) / corporates.length) },
         ],
-        topCorporate: 'Global Finance Ltd (98 applications)',
-        recommendation: 'Personal loans dominate at 56% of all applications. Average loan amount increased 12% to ₹8.4L. Consider promoting home loans to eligible high-income employees.'
+        topCorporate: 'Tech Corp India (largest account)',
+        recommendation: 'Push optional riders during open enrollment (top-up + critical illness) and pair with check-up drives to improve engagement and reduce avoidable claims.'
       });
-    } else {
+    }
+    // Default
+    else {
       setAnalyticsResult({
         query: analyticsQuery,
-        summary: 'Overall Portfolio Performance',
+        summary: 'Overall Corporate Insurance Portfolio',
         metrics: [
-          { label: 'Total Corporates', value: '4' },
-          { label: 'Total Employees', value: allEmployees.length.toString() },
-          { label: 'Active Products', value: corporates.reduce((sum, c) => sum + c.activeProducts, 0).toString() },
-          { label: 'Avg Penetration', value: Math.round(corporates.reduce((sum, c) => sum + c.productPenetration, 0) / corporates.length) + '%' },
+          { label: 'Total Accounts', value: corporates.length.toString() },
+          { label: 'Total Members', value: allEmployees.length.toString() },
+          { label: 'Active Policies', value: corporates.reduce((sum, c) => sum + c.activeProducts, 0).toString() },
+          { label: 'Avg Enrollment', value: Math.round(corporates.reduce((sum, c) => sum + c.productPenetration, 0) / corporates.length) + '%', percentage: Math.round(corporates.reduce((sum, c) => sum + c.productPenetration, 0) / corporates.length) },
         ],
-        topCorporate: 'Tech Corp India (highest product penetration at 78%)',
-        recommendation: 'Portfolio health is strong with ' + Math.round(corporates.reduce((sum, c) => sum + c.productPenetration, 0) / corporates.length) + '% average product penetration. Consider expanding partnerships with 2-3 new corporates in the IT and healthcare sectors for Q1 2025.'
+        topCorporate: 'Tech Corp India (highest enrollment)',
+        recommendation: 'Maintain enrollment momentum with HR co-marketing, introduce wellness incentives, and review claims TAT and network coverage for improved member satisfaction.'
       });
     }
     
@@ -345,8 +332,8 @@ export const CRMContent: React.FC<CRMContentProps> = ({ activeTab, onTabChange }
             <div className="relative z-10">
               <div className="mb-6 flex items-center justify-between gap-4">
                 <div>
-                  <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">Kotak811 for Corporates</h2>
-                  <p className="text-gray-600 dark:text-gray-400">{corporates.length} active corporate partnerships</p>
+                  <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">Corporate Insurance Accounts</h2>
+                  <p className="text-gray-600 dark:text-gray-400">{corporates.length} active corporate accounts</p>
                 </div>
                 <Button
                   variant="outline"
@@ -357,7 +344,7 @@ export const CRMContent: React.FC<CRMContentProps> = ({ activeTab, onTabChange }
                   <svg className="w-3.5 h-3.5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 20h4v-8H4v8zm6 0h4V4h-4v16zm6 0h4v-5h-4v5z" />
                   </svg>
-                  New corporate
+                  Onboard account
                 </Button>
               </div>
 
@@ -377,7 +364,7 @@ export const CRMContent: React.FC<CRMContentProps> = ({ activeTab, onTabChange }
                 </div>
                 <div className="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm border border-gray-200 dark:border-gray-700">
                   <div className="flex items-center justify-between mb-2">
-                    <p className="text-xs font-medium text-gray-600 dark:text-gray-400 uppercase tracking-wide">Total Employees</p>
+                    <p className="text-xs font-medium text-gray-600 dark:text-gray-400 uppercase tracking-wide">Total Members</p>
                     <div className="w-8 h-8 bg-green-100 dark:bg-green-900/30 rounded-lg flex items-center justify-center">
                       <svg className="w-4 h-4 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
@@ -385,11 +372,11 @@ export const CRMContent: React.FC<CRMContentProps> = ({ activeTab, onTabChange }
                     </div>
                   </div>
                   <p className="text-3xl font-bold text-gray-900 dark:text-white mb-1">{allEmployees.length}</p>
-                  <p className="text-xs text-gray-500 dark:text-gray-400">Across all corporates</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">Across all accounts</p>
                 </div>
                 <div className="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm border border-gray-200 dark:border-gray-700">
                   <div className="flex items-center justify-between mb-2">
-                    <p className="text-xs font-medium text-gray-600 dark:text-gray-400 uppercase tracking-wide">Active Products</p>
+                    <p className="text-xs font-medium text-gray-600 dark:text-gray-400 uppercase tracking-wide">Active Policies</p>
                     <div className="w-8 h-8 bg-purple-100 dark:bg-purple-900/30 rounded-lg flex items-center justify-center">
                       <svg className="w-4 h-4 text-purple-600 dark:text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
@@ -397,11 +384,11 @@ export const CRMContent: React.FC<CRMContentProps> = ({ activeTab, onTabChange }
                     </div>
                   </div>
                   <p className="text-3xl font-bold text-gray-900 dark:text-white mb-1">{corporates.reduce((sum, c) => sum + c.activeProducts, 0)}</p>
-                  <p className="text-xs text-gray-500 dark:text-gray-400">Products in use</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">Policies in force</p>
                 </div>
                 <div className="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm border border-gray-200 dark:border-gray-700">
                   <div className="flex items-center justify-between mb-2">
-                    <p className="text-xs font-medium text-gray-600 dark:text-gray-400 uppercase tracking-wide">Avg Penetration</p>
+                    <p className="text-xs font-medium text-gray-600 dark:text-gray-400 uppercase tracking-wide">Enrollment Rate</p>
                     <div className="w-8 h-8 bg-orange-100 dark:bg-orange-900/30 rounded-lg flex items-center justify-center">
                       <svg className="w-4 h-4 text-orange-600 dark:text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
@@ -411,7 +398,7 @@ export const CRMContent: React.FC<CRMContentProps> = ({ activeTab, onTabChange }
                   <p className="text-3xl font-bold text-gray-900 dark:text-white mb-1">
                     {Math.round(corporates.reduce((sum, c) => sum + c.productPenetration, 0) / corporates.length)}%
                   </p>
-                  <p className="text-xs text-gray-500 dark:text-gray-400">Product adoption</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">Members enrolled</p>
                 </div>
               </div>
             </div>
@@ -419,7 +406,7 @@ export const CRMContent: React.FC<CRMContentProps> = ({ activeTab, onTabChange }
 
           {/* Filters + View Toggle Section */}
           <div className="flex items-center justify-between">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white">All Corporates</h3>
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-white">All Accounts</h3>
             <div className="flex bg-gray-100 dark:bg-gray-800 rounded-lg p-1">
               <button
                 onClick={() => setCorporatesView('grid')}
@@ -515,21 +502,21 @@ export const CRMContent: React.FC<CRMContentProps> = ({ activeTab, onTabChange }
 
                 <div className="grid grid-cols-3 gap-4 mb-4 pb-4 border-b border-gray-200 dark:border-gray-700">
                   <div>
-                    <p className="text-xs text-gray-600 dark:text-gray-400 mb-1">Employees</p>
+                    <p className="text-xs text-gray-600 dark:text-gray-400 mb-1">Members</p>
                     <p className="text-2xl font-bold text-gray-900 dark:text-white">{corp.employees}</p>
                   </div>
                   <div>
-                    <p className="text-xs text-gray-600 dark:text-gray-400 mb-1">Products</p>
+                    <p className="text-xs text-gray-600 dark:text-gray-400 mb-1">Policies</p>
                     <p className="text-2xl font-bold text-gray-900 dark:text-white">{corp.activeProducts}</p>
                   </div>
                   <div>
-                    <p className="text-xs text-gray-600 dark:text-gray-400 mb-1">Adoption</p>
+                    <p className="text-xs text-gray-600 dark:text-gray-400 mb-1">Enrollment</p>
                     <p className="text-2xl font-bold text-gray-900 dark:text-white">{corp.productPenetration}%</p>
                   </div>
                 </div>
 
                 <div className="mb-4">
-                  <p className="text-xs text-gray-600 dark:text-gray-400 mb-2">Popular Products:</p>
+                  <p className="text-xs text-gray-600 dark:text-gray-400 mb-2">Popular Plans:</p>
                   <div className="flex flex-wrap gap-2">
                     {corp.topProducts.map((product, idx) => (
                       <span key={idx} className="px-3 py-1 bg-gray-100 dark:bg-gray-700 rounded-md text-xs text-gray-700 dark:text-gray-300">
@@ -548,7 +535,7 @@ export const CRMContent: React.FC<CRMContentProps> = ({ activeTab, onTabChange }
                     onTabChange('corporate');
                   }}
                 >
-                  Open Corporate
+                  Open Account
                   <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
                   </svg>
@@ -569,9 +556,9 @@ export const CRMContent: React.FC<CRMContentProps> = ({ activeTab, onTabChange }
                       <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Company</th>
                       <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Industry</th>
                       <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Location</th>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Employees</th>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Products</th>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Adoption</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Members</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Policies</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Enrollment</th>
                       <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Since</th>
                       <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Actions</th>
                     </tr>
@@ -637,7 +624,7 @@ export const CRMContent: React.FC<CRMContentProps> = ({ activeTab, onTabChange }
         <div className="space-y-6">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-3xl font-bold text-gray-900 dark:text-white">Employees</h2>
+              <h2 className="text-3xl font-bold text-gray-900 dark:text-white">Members</h2>
               <p className="text-gray-600 dark:text-gray-400 mt-1">
                 {allEmployees.filter(emp => {
                   const matchesSearch = !employeeFilters.search || 
@@ -648,7 +635,7 @@ export const CRMContent: React.FC<CRMContentProps> = ({ activeTab, onTabChange }
                   const matchesMinSalary = !employeeFilters.minSalary || emp.salary >= parseInt(employeeFilters.minSalary);
                   const matchesMaxSalary = !employeeFilters.maxSalary || emp.salary <= parseInt(employeeFilters.maxSalary);
                   return matchesSearch && matchesCorp && matchesDept && matchesMinSalary && matchesMaxSalary;
-                }).length} employees found
+                }).length} members found
               </p>
             </div>
             <Button onClick={() => setEmployeeFilters({ search: '', corporate: '', department: '', minSalary: '', maxSalary: '' })}>
@@ -726,13 +713,13 @@ export const CRMContent: React.FC<CRMContentProps> = ({ activeTab, onTabChange }
               <table className="w-full">
                 <thead className="bg-gray-50 dark:bg-gray-900">
                   <tr>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Employee</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Member</th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Corporate</th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Department</th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Salary</th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Tenure</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Salary Account</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Products</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Enrollment</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Plans</th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Last Active</th>
                   </tr>
                 </thead>
@@ -778,10 +765,10 @@ export const CRMContent: React.FC<CRMContentProps> = ({ activeTab, onTabChange }
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap">
                           <div className="flex items-center gap-2">
-                            <span className={`text-sm ${emp.salaryAccountBank === 'Kotak811' ? 'text-green-700 dark:text-green-400 font-semibold' : 'text-gray-900 dark:text-white'}`}>
+                            <span className={`text-sm ${emp.salaryAccountBank === 'Enrolled' ? 'text-green-700 dark:text-green-400 font-semibold' : 'text-gray-900 dark:text-white'}`}>
                               {emp.salaryAccountBank}
                             </span>
-                            {emp.salaryAccountBank === 'Kotak811' ? null : statusByEmpId[emp.id] ? (
+                            {emp.salaryAccountBank === 'Enrolled' ? null : statusByEmpId[emp.id] ? (
                               <Badge className="bg-gray-100 text-gray-600 border border-gray-200 dark:bg-gray-800/40 dark:text-gray-300 dark:border-gray-700 opacity-80 text-[10px] font-medium">
                                 {statusByEmpId[emp.id]}
                               </Badge>
@@ -789,14 +776,14 @@ export const CRMContent: React.FC<CRMContentProps> = ({ activeTab, onTabChange }
                               <DropdownMenu>
                                 <DropdownMenuTrigger asChild>
                                   <Button size="sm" variant="outline">
-                                    Initiate
+                                    Invite
                                   </Button>
                                 </DropdownMenuTrigger>
                                 <DropdownMenuContent align="start">
-                                  <DropdownMenuItem onClick={() => handleInviteSMS(emp)}>Send SMS invite</DropdownMenuItem>
-                                  <DropdownMenuItem onClick={() => handleInviteEmail(emp)}>Send Email invite</DropdownMenuItem>
-                                  <DropdownMenuItem onClick={() => handleCopyLink(emp)}>Copy signup link</DropdownMenuItem>
-                                  <DropdownMenuItem onClick={() => handleScheduleKYC(emp)}>Schedule onsite KYC</DropdownMenuItem>
+                                  <DropdownMenuItem onClick={() => handleInviteSMS(emp)}>Send enrollment invite (SMS)</DropdownMenuItem>
+                                  <DropdownMenuItem onClick={() => handleInviteEmail(emp)}>Send enrollment invite (Email)</DropdownMenuItem>
+                                  <DropdownMenuItem onClick={() => handleCopyLink(emp)}>Copy enrollment link</DropdownMenuItem>
+                                  <DropdownMenuItem onClick={() => handleScheduleKYC(emp)}>Schedule enrollment call</DropdownMenuItem>
                                 </DropdownMenuContent>
                               </DropdownMenu>
                             )}
@@ -842,7 +829,7 @@ export const CRMContent: React.FC<CRMContentProps> = ({ activeTab, onTabChange }
                   : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
               }`}
             >
-              Employees
+              Members
             </button>
             <button
               onClick={() => setCorporateDetailTab('products')}
@@ -852,23 +839,23 @@ export const CRMContent: React.FC<CRMContentProps> = ({ activeTab, onTabChange }
                   : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
               }`}
             >
-              Products
+              Plans
             </button>
           </div>
 
-          {/* Employees list for corporate */}
+          {/* Members list for account */}
           {corporateDetailTab === 'employees' && (
             <Card className="overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full">
                   <thead className="bg-gray-50 dark:bg-gray-900">
                     <tr>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Employee</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Member</th>
                       <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Department</th>
                       <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Salary</th>
                       <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Tenure</th>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Salary Account</th>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Products</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Enrollment</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Plans</th>
                       <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Last Active</th>
                     </tr>
                   </thead>
@@ -901,10 +888,10 @@ export const CRMContent: React.FC<CRMContentProps> = ({ activeTab, onTabChange }
                           </td>
                           <td className="px-6 py-4 whitespace-nowrap">
                             <div className="flex items-center gap-2">
-                            <span className={`text-sm ${emp.salaryAccountBank === 'Kotak811' ? 'text-green-700 dark:text-green-400 font-semibold' : 'text-gray-900 dark:text-white'}`}>
+                            <span className={`text-sm ${emp.salaryAccountBank === 'Enrolled' ? 'text-green-700 dark:text-green-400 font-semibold' : 'text-gray-900 dark:text-white'}`}>
                                 {emp.salaryAccountBank}
                               </span>
-                            {emp.salaryAccountBank === 'Kotak811' ? null : statusByEmpId[emp.id] ? (
+                            {emp.salaryAccountBank === 'Enrolled' ? null : statusByEmpId[emp.id] ? (
                                 <Badge className="bg-gray-100 text-gray-600 border border-gray-200 dark:bg-gray-800/40 dark:text-gray-300 dark:border-gray-700 opacity-80 text-[10px] font-medium">
                                   {statusByEmpId[emp.id]}
                                 </Badge>
@@ -912,14 +899,14 @@ export const CRMContent: React.FC<CRMContentProps> = ({ activeTab, onTabChange }
                                 <DropdownMenu>
                                   <DropdownMenuTrigger asChild>
                                     <Button size="sm" variant="outline">
-                                      Initiate
+                                      Invite
                                     </Button>
                                   </DropdownMenuTrigger>
                                   <DropdownMenuContent align="start">
-                                    <DropdownMenuItem onClick={() => handleInviteSMS(emp)}>Send SMS invite</DropdownMenuItem>
-                                    <DropdownMenuItem onClick={() => handleInviteEmail(emp)}>Send Email invite</DropdownMenuItem>
-                                    <DropdownMenuItem onClick={() => handleCopyLink(emp)}>Copy signup link</DropdownMenuItem>
-                                    <DropdownMenuItem onClick={() => handleScheduleKYC(emp)}>Schedule onsite KYC</DropdownMenuItem>
+                                    <DropdownMenuItem onClick={() => handleInviteSMS(emp)}>Send enrollment invite (SMS)</DropdownMenuItem>
+                                    <DropdownMenuItem onClick={() => handleInviteEmail(emp)}>Send enrollment invite (Email)</DropdownMenuItem>
+                                    <DropdownMenuItem onClick={() => handleCopyLink(emp)}>Copy enrollment link</DropdownMenuItem>
+                                    <DropdownMenuItem onClick={() => handleScheduleKYC(emp)}>Schedule enrollment call</DropdownMenuItem>
                                   </DropdownMenuContent>
                                 </DropdownMenu>
                               )}
@@ -941,13 +928,13 @@ export const CRMContent: React.FC<CRMContentProps> = ({ activeTab, onTabChange }
             </Card>
           )}
 
-          {/* Products for corporate */}
+          {/* Plans for account */}
           {corporateDetailTab === 'products' && (
           <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="text-xl font-bold text-gray-900 dark:text-white">Products</h3>
-                  <p className="text-gray-600 dark:text-gray-400 text-sm">Manage activated products and eligibility criteria</p>
+                  <h3 className="text-xl font-bold text-gray-900 dark:text-white">Plans</h3>
+                  <p className="text-gray-600 dark:text-gray-400 text-sm">Manage activated plans and eligibility rules</p>
                 </div>
               </div>
 
@@ -1029,10 +1016,10 @@ export const CRMContent: React.FC<CRMContentProps> = ({ activeTab, onTabChange }
         <div className="space-y-6">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-3xl font-bold text-gray-900 dark:text-white">Products</h2>
-              <p className="text-gray-600 dark:text-gray-400 mt-1">{productRules.length} products with eligibility criteria</p>
+              <h2 className="text-3xl font-bold text-gray-900 dark:text-white">Plans</h2>
+              <p className="text-gray-600 dark:text-gray-400 mt-1">{productRules.length} plans with eligibility rules</p>
             </div>
-            <Button onClick={() => setIsAddingProduct((v) => !v)}>{isAddingProduct ? 'Close' : 'Add Product'}</Button>
+            <Button onClick={() => setIsAddingProduct((v) => !v)}>{isAddingProduct ? 'Close' : 'Add Plan'}</Button>
           </div>
 
           {isAddingProduct && (
@@ -1040,7 +1027,7 @@ export const CRMContent: React.FC<CRMContentProps> = ({ activeTab, onTabChange }
               <div className="grid md:grid-cols-4 gap-4">
                 <div>
                   <label className="text-xs font-medium text-gray-700 dark:text-gray-300 mb-1 block">Name</label>
-                  <Input value={newProductForm.name} onChange={(e) => setNewProductForm({ ...newProductForm, name: e.target.value })} placeholder="e.g., Platinum Credit Card" />
+                  <Input value={newProductForm.name} onChange={(e) => setNewProductForm({ ...newProductForm, name: e.target.value })} placeholder="e.g., Group Health Insurance (Base)" />
                 </div>
                 <div>
                   <label className="text-xs font-medium text-gray-700 dark:text-gray-300 mb-1 block">Type</label>
@@ -1049,10 +1036,11 @@ export const CRMContent: React.FC<CRMContentProps> = ({ activeTab, onTabChange }
                     onChange={(e) => setNewProductForm({ ...newProductForm, type: e.target.value })}
                     className="w-full h-9 px-3 py-1 text-sm border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
                   >
-                    <option>Credit Card</option>
-                    <option>Loan</option>
-                    <option>Insurance</option>
-                    <option>Investment</option>
+                    <option>Health</option>
+                    <option>Accident</option>
+                    <option>Life</option>
+                    <option>Rider</option>
+                    <option>Wellness</option>
                   </select>
                 </div>
                 <div>
@@ -1062,10 +1050,10 @@ export const CRMContent: React.FC<CRMContentProps> = ({ activeTab, onTabChange }
                     onChange={(e) => setNewProductForm({ ...newProductForm, tier: e.target.value })}
                     className="w-full h-9 px-3 py-1 text-sm border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
                   >
-                    <option>Standard</option>
-                    <option>Gold</option>
-                    <option>Platinum</option>
-                    <option>Premium</option>
+                    <option>Base</option>
+                    <option>Optional</option>
+                    <option>Voluntary</option>
+                    <option>Wellness</option>
                   </select>
                 </div>
                 <div className="flex items-end">
@@ -1078,7 +1066,7 @@ export const CRMContent: React.FC<CRMContentProps> = ({ activeTab, onTabChange }
                         name: newProductForm.name.trim(),
                         type: newProductForm.type,
                         tier: newProductForm.tier,
-                        icon: newProductForm.type === 'Loan' ? '💰' : newProductForm.type === 'Insurance' ? '🛡️' : '💳',
+                        icon: newProductForm.type === 'Health' ? '🛡️' : newProductForm.type === 'Accident' ? '🚑' : newProductForm.type === 'Wellness' ? '🧘' : '🛡️',
                         gradient: 'from-gray-500 to-gray-600',
                         eligible: 0,
                         approvalRate: 0,
@@ -1086,11 +1074,11 @@ export const CRMContent: React.FC<CRMContentProps> = ({ activeTab, onTabChange }
                         benefits: newProductForm.benefits.split('\n').filter(Boolean),
                       };
                       setProductRules((prev) => [...prev, newRule]);
-                      setNewProductForm({ name: '', type: 'Credit Card', tier: 'Standard', criteria: '', benefits: '' });
+                      setNewProductForm({ name: '', type: 'Health', tier: 'Optional', criteria: '', benefits: '' });
                       setIsAddingProduct(false);
                     }}
                   >
-                    Save Product
+                    Save Plan
                   </Button>
                 </div>
               </div>
@@ -1293,8 +1281,8 @@ export const CRMContent: React.FC<CRMContentProps> = ({ activeTab, onTabChange }
         <div className="space-y-6">
           <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-white to-purple-50/30 dark:from-gray-800 dark:to-gray-800/50 border border-gray-200 dark:border-gray-700 p-8">
             <div className="relative z-10">
-              <h2 className="text-4xl font-bold mb-3 text-gray-900 dark:text-white">AI Analytics 🤖</h2>
-              <p className="text-lg text-gray-600 dark:text-gray-300">Ask any question about your portfolio and get instant insights</p>
+              <h2 className="text-4xl font-bold mb-3 text-gray-900 dark:text-white">Portfolio Insights 🤖</h2>
+              <p className="text-lg text-gray-600 dark:text-gray-300">Ask about enrollment, claims ratio, renewals, and premium</p>
             </div>
           </div>
 
@@ -1307,7 +1295,7 @@ export const CRMContent: React.FC<CRMContentProps> = ({ activeTab, onTabChange }
               </div>
               <div className="flex-1">
                 <Input
-                  placeholder="e.g., How many credit card applications this week?"
+                  placeholder="e.g., What is the enrollment rate this month?"
                   value={analyticsQuery}
                   onChange={(e) => setAnalyticsQuery(e.target.value)}
                   onKeyPress={(e) => e.key === 'Enter' && analyticsQuery && handleAnalyticsQuery()}
@@ -1315,9 +1303,9 @@ export const CRMContent: React.FC<CRMContentProps> = ({ activeTab, onTabChange }
                 />
                 <div className="flex flex-wrap gap-2">
                   {[
-                    'How many credit card applications were submitted this week?',
-                    'What are the loan approval rates across all corporates?',
-                    'Show me the portfolio growth trends for the last quarter'
+                    'What is the enrollment rate this month?',
+                    'Show claims ratio and open claims across accounts',
+                    'Which accounts are up for renewal in 60 days?'
                   ].map((q) => (
                     <button
                       key={q}

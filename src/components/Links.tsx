@@ -5,32 +5,32 @@ import { Button } from "./ui/button";
 export function Links() {
   const links = [
     {
-      title: "Employee Dashboard",
-      description: "Access your personal financial dashboard with health scores, goals, and recommendations",
+      title: "Employee Portal",
+      description: "View your coverage, track claims, and manage wellness benefits",
       hash: "#dashboard",
       icon: "📊",
     },
     {
-      title: "Orders",
-      description: "View and manage your orders and transactions",
+      title: "Policies & Claims",
+      description: "See active policies, submit claims, and track settlement status",
       hash: "#orders",
       icon: "📦",
     },
     {
-      title: "AI Agent",
-      description: "Chat with your AI financial assistant",
+      title: "Insurance Concierge",
+      description: "Get help with claims, coverage questions, and plan upgrades",
       hash: "#agent",
       icon: "🤖",
     },
     {
-      title: "HR Portal",
-      description: "HR management interface for employee administration",
+      title: "HR Admin",
+      description: "Manage enrollment, plans, and wellness programs for your employees",
       hash: "#hr",
       icon: "👥",
     },
     {
-      title: "Kotak811 for Corporates",
-      description: "Corporate relationship console for RMs and sales teams",
+      title: "Sales Portal",
+      description: "Corporate onboarding, renewals, and portfolio insights",
       hash: "#crm",
       icon: "💼",
     },
