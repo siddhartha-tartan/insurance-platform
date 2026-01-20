@@ -70,6 +70,20 @@ export const Sidebar: React.FC<SidebarProps> = ({
               </svg>
             ),
           },
+          {
+            id: 'profile',
+            label: 'Profile',
+            icon: (
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M5.121 17.804A13.937 13.937 0 0112 16c2.347 0 4.556.57 6.621 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0z"
+                />
+              </svg>
+            ),
+          },
         ];
       case 'hr':
         return [
@@ -97,6 +111,33 @@ export const Sidebar: React.FC<SidebarProps> = ({
             icon: (
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
+              </svg>
+            ),
+          },
+          {
+            id: 'endorsements',
+            label: 'Endorsements',
+            icon: (
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m-7 4h6a2 2 0 002-2V7l-4-4H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+              </svg>
+            ),
+          },
+          {
+            id: 'cd-balance',
+            label: 'CD Balance',
+            icon: (
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-2.21 0-4 .895-4 2s1.79 2 4 2 4 .895 4 2-1.79 2-4 2m0-10V6m0 12v2" />
+              </svg>
+            ),
+          },
+          {
+            id: 'quotes',
+            label: 'Quotes',
+            icon: (
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
               </svg>
             ),
           },
@@ -148,6 +189,15 @@ export const Sidebar: React.FC<SidebarProps> = ({
               </svg>
             ),
           },
+          {
+            id: 'quotes',
+            label: 'Quotes',
+            icon: (
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h6l4 4v12a2 2 0 01-2 2z" />
+              </svg>
+            ),
+          },
         ];
       default:
         return [];
@@ -180,7 +230,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <div className="flex-1 min-w-0">
             <h1 className="text-xs font-bold bg-gradient-to-r from-gray-900 to-gray-700 dark:from-white dark:to-gray-300 bg-clip-text text-transparent leading-tight transition-all duration-300">
               {currentRole === 'crm'
-                ? 'Corporate Insurance Console'
+                ? 'Sales Console'
                 : currentRole === 'hr'
                   ? 'Benefits & Wellness Admin'
                   : 'Insurance Wellness'}

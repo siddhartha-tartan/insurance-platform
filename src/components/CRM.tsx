@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { AppLayout } from "./AppLayout";
 import { CRMContent } from "./CRMContent";
+import { BrokerContent } from "./BrokerContent";
 
 interface CRMProps {
   onLogout: () => void;
@@ -15,7 +16,11 @@ export const CRM: React.FC<CRMProps> = ({ onLogout }) => {
       currentPage={activeTab}
       onNavigate={setActiveTab}
     >
-      <CRMContent activeTab={activeTab} onTabChange={setActiveTab} />
+      {activeTab === "quotes" ? (
+        <BrokerContent activeTab={activeTab} onTabChange={setActiveTab} />
+      ) : (
+        <CRMContent activeTab={activeTab} onTabChange={setActiveTab} />
+      )}
     </AppLayout>
   );
 };

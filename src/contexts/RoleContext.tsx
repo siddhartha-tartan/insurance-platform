@@ -15,10 +15,14 @@ export const RoleProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const hash = window.location.hash.slice(1);
     if (hash === 'hr') return 'hr';
     if (hash === 'crm') return 'crm';
+    // Backward-compatible aliases (broker/insurer now map to Sales/CRM)
+    if (hash === 'broker' || hash === 'insurer') return 'crm';
     
     // Check localStorage
-    const savedRole = localStorage.getItem('currentRole') as UserRole;
-    return savedRole || 'employee';
+    const savedRoleRaw = localStorage.getItem('currentRole');
+    if (savedRoleRaw === 'hr' || savedRoleRaw === 'crm' || savedRoleRaw === 'employee') return savedRoleRaw;
+    if (savedRoleRaw === 'broker' || savedRoleRaw === 'insurer') return 'crm';
+    return 'employee';
   });
 
   useEffect(() => {
@@ -28,7 +32,9 @@ export const RoleProvider: React.FC<{ children: React.ReactNode }> = ({ children
         setCurrentRoleState('hr');
       } else if (hash === 'crm' && currentRole !== 'crm') {
         setCurrentRoleState('crm');
-      } else if (['dashboard', 'orders', 'agent', 'links', 'link', ''].includes(hash) && currentRole !== 'employee') {
+      } else if ((hash === 'broker' || hash === 'insurer') && currentRole !== 'crm') {
+        setCurrentRoleState('crm');
+      } else if (['dashboard', 'orders', 'agent', 'profile', 'links', 'link', ''].includes(hash) && currentRole !== 'employee') {
         setCurrentRoleState('employee');
       }
     };
@@ -51,7 +57,7 @@ export const RoleProvider: React.FC<{ children: React.ReactNode }> = ({ children
         window.location.hash = 'crm';
       }
     } else {
-      const allowedEmployeeHashes = ['dashboard', 'orders', 'agent', 'links', 'link', ''];
+      const allowedEmployeeHashes = ['dashboard', 'orders', 'agent', 'profile', 'links', 'link', ''];
       if (!allowedEmployeeHashes.includes(currentHash)) {
         window.location.hash = 'dashboard';
       }

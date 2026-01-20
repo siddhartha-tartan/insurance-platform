@@ -4,8 +4,10 @@ import { Orders } from "./components/Orders";
 import { HR } from "./components/HR";
 import { CRM } from "./components/CRM";
 import { InsuranceConcierge } from "./components/InsuranceConcierge";
+import { EmployeeProfile } from "./components/EmployeeProfile";
 import { Links } from "./components/Links";
 import { RoleProvider, useRole } from "./contexts/RoleContext";
+import { MockBackendProvider } from "./contexts/MockBackendContext";
 
 function AppContent() {
   const { currentRole } = useRole();
@@ -13,7 +15,7 @@ function AppContent() {
   const [currentPage, setCurrentPage] = useState<string>(() => {
     const hash = window.location.hash.slice(1);
     // Map hash to appropriate page based on role
-    if (hash && !['hr', 'crm', 'links', 'link'].includes(hash)) {
+    if (hash && !['hr', 'crm', 'broker', 'insurer', 'links', 'link'].includes(hash)) {
       return hash;
     }
     // Get default page based on role
@@ -33,7 +35,7 @@ function AppContent() {
       const hash = window.location.hash.slice(1);
       setCurrentHash(hash);
       if (currentRole === 'employee') {
-        if (['dashboard', 'orders', 'agent'].includes(hash)) {
+        if (['dashboard', 'orders', 'agent', 'profile'].includes(hash)) {
           setCurrentPage(hash);
         }
       }
@@ -96,6 +98,8 @@ function AppContent() {
     return <Orders onLogout={handleLogout} onNavigate={handleNavigate} />;
   } else if (currentPage === 'agent') {
     return <InsuranceConcierge onLogout={handleLogout} onNavigate={handleNavigate} />;
+  } else if (currentPage === 'profile') {
+    return <EmployeeProfile onLogout={handleLogout} onNavigate={handleNavigate} />;
   }
 
   return <Dashboard onLogout={handleLogout} onNavigate={handleNavigate} />;
@@ -103,8 +107,10 @@ function AppContent() {
 
 export function App() {
   return (
-    <RoleProvider>
-      <AppContent />
-    </RoleProvider>
+    <MockBackendProvider>
+      <RoleProvider>
+        <AppContent />
+      </RoleProvider>
+    </MockBackendProvider>
   );
 }

@@ -19,7 +19,7 @@ export const InsuranceOverviewCards: React.FC<InsuranceOverviewCardsProps> = ({ 
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
       {/* Coverage */}
-      <Card className="p-6 border-gray-200 dark:border-gray-700">
+      <Card className="p-6 border-gray-200 dark:border-gray-700 flex flex-col h-full">
         <div className="flex items-start justify-between gap-3">
           <div>
             <p className="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wide">My Coverage</p>
@@ -45,7 +45,7 @@ export const InsuranceOverviewCards: React.FC<InsuranceOverviewCardsProps> = ({ 
           <p className="mt-4 text-sm text-gray-600 dark:text-gray-400">No active policies found.</p>
         )}
 
-        <div className="mt-5">
+        <div className="mt-auto pt-5">
           <Button variant="outline" className="w-full" onClick={() => onNavigate?.("orders")}>
             View policies
           </Button>
@@ -53,7 +53,7 @@ export const InsuranceOverviewCards: React.FC<InsuranceOverviewCardsProps> = ({ 
       </Card>
 
       {/* Claims */}
-      <Card className="p-6 border-gray-200 dark:border-gray-700">
+      <Card className="p-6 border-gray-200 dark:border-gray-700 flex flex-col h-full">
         <div className="flex items-start justify-between gap-3">
           <div>
             <p className="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wide">Claims</p>
@@ -83,7 +83,7 @@ export const InsuranceOverviewCards: React.FC<InsuranceOverviewCardsProps> = ({ 
           )}
         </div>
 
-        <div className="mt-5">
+        <div className="mt-auto pt-5">
           <Button className="w-full bg-[#222222] hover:bg-black text-white" onClick={() => onNavigate?.("orders")}>
             Track claims
           </Button>
@@ -91,7 +91,7 @@ export const InsuranceOverviewCards: React.FC<InsuranceOverviewCardsProps> = ({ 
       </Card>
 
       {/* Wellness */}
-      <Card className="p-6 border-gray-200 dark:border-gray-700">
+      <Card className="p-6 border-gray-200 dark:border-gray-700 flex flex-col h-full">
         <div className="flex items-start justify-between gap-3">
           <div>
             <p className="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wide">Wellness</p>
@@ -109,7 +109,7 @@ export const InsuranceOverviewCards: React.FC<InsuranceOverviewCardsProps> = ({ 
           <p className="text-xs text-gray-500">Updated {snapshot.wellness.lastUpdated}</p>
         </div>
 
-        <div className="mt-5">
+        <div className="mt-auto pt-5">
           <Button variant="outline" className="w-full" onClick={() => onNavigate?.("dashboard")}>
             Explore wellness
           </Button>

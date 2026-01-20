@@ -47,7 +47,7 @@ const roleConfig = {
     textColor: 'text-emerald-600',
     bgColor: 'bg-emerald-50',
     darkBgColor: 'dark:bg-emerald-900/20',
-    description: 'Onboarding, renewals & portfolio insights',
+    description: 'Accounts, quotes & portfolio insights',
   },
 };
 

@@ -1,6 +1,9 @@
 import React, { useState } from "react";
 import { AppLayout } from "./AppLayout";
 import { HRContent } from "./HRContent";
+import { HREndorsements } from "./hr/HREndorsements";
+import { HRCDashboard } from "./hr/HRCDashboard";
+import { HRJourneys } from "./hr/HRJourneys";
 
 interface HRProps {
   onLogout: () => void;
@@ -15,7 +18,15 @@ export const HR: React.FC<HRProps> = ({ onLogout }) => {
       currentPage={activeTab}
       onNavigate={setActiveTab}
     >
-      <HRContent activeTab={activeTab} onTabChange={setActiveTab} />
+      {activeTab === "endorsements" ? (
+        <HREndorsements />
+      ) : activeTab === "cd-balance" ? (
+        <HRCDashboard />
+      ) : activeTab === "quotes" ? (
+        <HRJourneys />
+      ) : (
+        <HRContent activeTab={activeTab} onTabChange={setActiveTab} />
+      )}
     </AppLayout>
   );
 };
