@@ -38,7 +38,8 @@ export const BrokerContent: React.FC<BrokerContentProps> = ({ activeTab, onTabCh
   const [showCreate, setShowCreate] = useState(false);
   const [createError, setCreateError] = useState<string | null>(null);
 
-  const [plan, setPlan] = useState<PurchasePlan>("New");
+  const [createStep, setCreateStep] = useState<"select_plan" | "details">("select_plan");
+  const [plan, setPlan] = useState<PurchasePlan | null>(null);
   const [coverage, setCoverage] = useState<CoveragePlan>("Employee");
   const [previousInsurerId, setPreviousInsurerId] = useState<string>("");
   const [sumInsuredMode, setSumInsuredMode] = useState<SumInsuredMode>("SameForAll");
@@ -85,9 +86,66 @@ export const BrokerContent: React.FC<BrokerContentProps> = ({ activeTab, onTabCh
     }
   };
 
+  const mockUploadEmployeeCsv = async () => {
+    const baseHeaders = ["Employee ID", "Relationship", "Member Name", "DOB", "Gender", "Email", "Mobile", "Joining Date"];
+    const headers = sumInsuredMode === "DifferentByEmployee" ? [...baseHeaders, "Sum Insured"] : baseHeaders;
+    const rows: Record<string, string | number>[]= [
+      {
+        "Employee ID": "EMP10001",
+        Relationship: "Self",
+        "Member Name": "Priya Mehta",
+        DOB: "02-11-1996",
+        Gender: "Female",
+        Email: "priya.mehta@democorp.com",
+        Mobile: "9811122233",
+        "Joining Date": "10-07-2023",
+        ...(sumInsuredMode === "DifferentByEmployee" ? { "Sum Insured": 500000 } : {}),
+      },
+      {
+        "Employee ID": "EMP10001",
+        Relationship: "Spouse",
+        "Member Name": "Rohan Mehta",
+        DOB: "11-03-1995",
+        Gender: "Male",
+        Email: "",
+        Mobile: "",
+        "Joining Date": "",
+        ...(sumInsuredMode === "DifferentByEmployee" ? { "Sum Insured": "" } : {}),
+      },
+      {
+        "Employee ID": "EMP10002",
+        Relationship: "Self",
+        "Member Name": "Amit Kumar",
+        DOB: "21-05-1991",
+        Gender: "Male",
+        Email: "amit.kumar@democorp.com",
+        Mobile: "9899001122",
+        "Joining Date": "15-01-2021",
+        ...(sumInsuredMode === "DifferentByEmployee" ? { "Sum Insured": 300000 } : {}),
+      },
+    ];
+    const csv = toCsv(headers, rows);
+    const f = new File([csv], `employee_upload_${sumInsuredMode === "DifferentByEmployee" ? "different_si" : "same_si"}.csv`, { type: "text/csv" });
+    setEmployeeCsvFile(f);
+    await validateAndSummarizeCsv(f, sumInsuredMode === "DifferentByEmployee");
+  };
+
+  const makeDocFile = (fileName: string) => {
+    // Minimal placeholder bytes; stored as data URL by mock backend.
+    const content = `Document: ${fileName}\nGenerated: ${new Date().toISOString()}\n`;
+    return new File([content], fileName, { type: "application/pdf" });
+  };
+
+  const uploadRequiredDocs = () => {
+    setPolicyAgreementFile(makeDocFile("policy_agreement.pdf"));
+    setClaimSummaryFile(makeDocFile("claim_summary.pdf"));
+    setClaimMisFile(makeDocFile("claim_mis.pdf"));
+  };
+
   const resetCreate = () => {
     setCreateError(null);
-    setPlan("New");
+    setCreateStep("select_plan");
+    setPlan(null);
     setCoverage("Employee");
     setPreviousInsurerId("");
     setSumInsuredMode("SameForAll");
@@ -100,8 +158,26 @@ export const BrokerContent: React.FC<BrokerContentProps> = ({ activeTab, onTabCh
     setClaimMisFile(null);
   };
 
+  const choosePlan = (next: PurchasePlan) => {
+    setCreateError(null);
+    setPlan(next);
+    setCreateStep("details");
+    // Reset plan-dependent fields when switching types.
+    if (next !== "Rollover") setPreviousInsurerId("");
+    if (next === "New") {
+      setPolicyAgreementFile(null);
+      setClaimSummaryFile(null);
+      setClaimMisFile(null);
+    }
+  };
+
   const createQuote = async (status: Quote["status"]) => {
     setCreateError(null);
+    if (!plan) {
+      setCreateError("Select a plan type to continue.");
+      setCreateStep("select_plan");
+      return;
+    }
     if (plan === "Rollover" && !previousInsurerId) {
       setCreateError("Select the previous insurer for rollover.");
       return;
@@ -321,68 +397,137 @@ export const BrokerContent: React.FC<BrokerContentProps> = ({ activeTab, onTabCh
 
       <Modal
         open={showCreate}
-        title="Create quote"
-        description="Validates CSV only (no computations)."
+        title={createStep === "select_plan" ? "Select quote type" : "Create quote"}
+        description={createStep === "select_plan" ? "Pick the plan type first. We’ll tailor the form accordingly." : "Validates CSV only (no computations)."}
         onClose={() => setShowCreate(false)}
         maxWidthClassName="max-w-3xl"
         footer={
           <div className="flex items-center justify-between gap-3">
             <div className="text-xs text-red-600">{createError ?? ""}</div>
             <div className="flex gap-2">
+              {createStep === "details" && (
+                <Button
+                  variant="outline"
+                  onClick={() => {
+                    setCreateError(null);
+                    setCreateStep("select_plan");
+                  }}
+                >
+                  Back
+                </Button>
+              )}
               <Button variant="outline" onClick={() => setShowCreate(false)}>
                 Cancel
               </Button>
-              <Button variant="outline" onClick={() => void createQuote("Draft")}>
-                Save Draft
-              </Button>
-              <Button onClick={() => void createQuote("SubmittedToInsurer")}>Submit</Button>
+              {createStep === "select_plan" ? null : (
+                <>
+                  <Button variant="outline" onClick={() => void createQuote("Draft")}>
+                    Save Draft
+                  </Button>
+                  <Button onClick={() => void createQuote("SubmittedToInsurer")}>Submit</Button>
+                </>
+              )}
             </div>
           </div>
         }
       >
-        <div className="grid md:grid-cols-3 gap-4">
-          <div>
-            <label className="text-xs font-medium text-gray-700 dark:text-gray-300">Plan *</label>
-            <select
-              value={plan}
-              onChange={(e) => setPlan(e.target.value as PurchasePlan)}
-              className="w-full h-10 px-3 rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm text-gray-900 dark:text-white"
-            >
-              <option value="New">New</option>
-              <option value="Renewal">Renewal</option>
-              <option value="Rollover">Rollover</option>
-            </select>
-          </div>
-          <div className="md:col-span-2">
-            <label className="text-xs font-medium text-gray-700 dark:text-gray-300">Coverage plan *</label>
-            <select
-              value={coverage}
-              onChange={(e) => setCoverage(e.target.value as CoveragePlan)}
-              className="w-full h-10 px-3 rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm text-gray-900 dark:text-white"
-            >
-              <option value="Employee">Employee</option>
-              <option value="Employee+Spouse+Children">Employee + Spouse + Children</option>
-              <option value="Employee+Spouse+Children+Parents">Employee + Spouse + Children + Parents</option>
-            </select>
-          </div>
-          {plan === "Rollover" && (
-            <div className="md:col-span-3">
-              <label className="text-xs font-medium text-gray-700 dark:text-gray-300">Previous insurer *</label>
-              <select
-                value={previousInsurerId}
-                onChange={(e) => setPreviousInsurerId(e.target.value)}
-                className="w-full h-10 px-3 rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm text-gray-900 dark:text-white"
+        {createStep === "select_plan" ? (
+          <div className="grid md:grid-cols-3 gap-3">
+            {(
+              [
+                {
+                  key: "New" as const,
+                  title: "New",
+                  subtitle: "Fresh quote for a new policy year",
+                  bullets: ["No prior-policy docs required", "Upload employee CSV", "Submit to insurer"],
+                },
+                {
+                  key: "Renewal" as const,
+                  title: "Renewal",
+                  subtitle: "Renew existing policy with claims context",
+                  bullets: ["Requires: policy agreement", "Requires: claim summary + MIS", "Upload employee CSV"],
+                },
+                {
+                  key: "Rollover" as const,
+                  title: "Rollover",
+                  subtitle: "Move from a previous insurer",
+                  bullets: ["Select previous insurer", "Requires: policy + claims docs", "Upload employee CSV"],
+                },
+              ] as const
+            ).map((p) => (
+              <button
+                key={p.key}
+                onClick={() => choosePlan(p.key)}
+                className="text-left rounded-2xl border border-gray-200 dark:border-gray-700 hover:border-primary/60 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors p-4"
               >
-                <option value="">Select…</option>
-                {state.insurers.filter((i) => i.isActive).map((i) => (
-                  <option key={i.id} value={i.id}>
-                    {i.name}
-                  </option>
-                ))}
-              </select>
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <div className="text-base font-bold text-gray-900 dark:text-white">{p.title}</div>
+                    <div className="text-xs text-gray-600 dark:text-gray-400 mt-1">{p.subtitle}</div>
+                  </div>
+                  <Badge className="bg-primary/10 text-primary dark:bg-primary/20">Select</Badge>
+                </div>
+                <ul className="mt-3 space-y-1">
+                  {p.bullets.map((b, idx) => (
+                    <li key={idx} className="text-xs text-gray-700 dark:text-gray-300 flex gap-2">
+                      <span className="text-primary">•</span>
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
+              </button>
+            ))}
+          </div>
+        ) : (
+          <>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2">
+                <Badge variant="secondary">{plan}</Badge>
+                <span className="text-xs text-gray-500">Quote type</span>
+              </div>
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => {
+                  setCreateError(null);
+                  setCreateStep("select_plan");
+                }}
+              >
+                Change plan
+              </Button>
             </div>
-          )}
-        </div>
+
+            <div className="grid md:grid-cols-3 gap-4 mt-4">
+              <div className="md:col-span-3">
+                <label className="text-xs font-medium text-gray-700 dark:text-gray-300">Coverage plan *</label>
+                <select
+                  value={coverage}
+                  onChange={(e) => setCoverage(e.target.value as CoveragePlan)}
+                  className="w-full h-10 px-3 rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm text-gray-900 dark:text-white"
+                >
+                  <option value="Employee">Employee</option>
+                  <option value="Employee+Spouse+Children">Employee + Spouse + Children</option>
+                  <option value="Employee+Spouse+Children+Parents">Employee + Spouse + Children + Parents</option>
+                </select>
+              </div>
+              {plan === "Rollover" && (
+                <div className="md:col-span-3">
+                  <label className="text-xs font-medium text-gray-700 dark:text-gray-300">Previous insurer *</label>
+                  <select
+                    value={previousInsurerId}
+                    onChange={(e) => setPreviousInsurerId(e.target.value)}
+                    className="w-full h-10 px-3 rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm text-gray-900 dark:text-white"
+                  >
+                    <option value="">Select…</option>
+                    {state.insurers.filter((i) => i.isActive).map((i) => (
+                      <option key={i.id} value={i.id}>
+                        {i.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
+            </div>
 
         <div className="mt-5">
           <label className="text-xs font-medium text-gray-700 dark:text-gray-300">Sum Insured mode *</label>
@@ -448,16 +593,14 @@ export const BrokerContent: React.FC<BrokerContentProps> = ({ activeTab, onTabCh
               </div>
             </div>
             <div className="mt-3">
-              <input
-                type="file"
-                accept=".csv,text/csv"
-                onChange={(e) => {
-                  const f = e.target.files?.[0];
-                  if (!f) return;
-                  setEmployeeCsvFile(f);
-                  void validateAndSummarizeCsv(f, sumInsuredMode === "DifferentByEmployee");
-                }}
-              />
+              <Button variant="outline" size="sm" onClick={() => void mockUploadEmployeeCsv()}>
+                Upload CSV
+              </Button>
+              {employeeCsvFile && (
+                <p className="text-[11px] text-gray-500 mt-2">
+                  Uploaded: <span className="font-medium">{employeeCsvFile.name}</span>
+                </p>
+              )}
             </div>
             {employeeCsvSummary && employeeCsvErrors.length === 0 && (
               <div className="mt-3 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg p-3">
@@ -483,22 +626,39 @@ export const BrokerContent: React.FC<BrokerContentProps> = ({ activeTab, onTabCh
           <div className="mt-6">
             <Card className="p-4">
               <p className="text-sm font-semibold text-gray-900 dark:text-white mb-2">Required documents *</p>
+              <div className="flex items-center justify-between gap-3 mb-3">
+                <p className="text-xs text-gray-500">Upload the required documents below.</p>
+                <Button variant="outline" size="sm" onClick={uploadRequiredDocs}>
+                  Upload documents
+                </Button>
+              </div>
               <div className="grid md:grid-cols-3 gap-3">
                 <div>
                   <label className="text-xs text-gray-600">Policy Agreement</label>
-                  <input type="file" onChange={(e) => setPolicyAgreementFile(e.target.files?.[0] ?? null)} />
+                  <Button variant="outline" size="sm" onClick={() => setPolicyAgreementFile(makeDocFile("policy_agreement.pdf"))}>
+                    Upload
+                  </Button>
+                  {policyAgreementFile && <p className="text-[11px] text-gray-500 mt-1 truncate">{policyAgreementFile.name}</p>}
                 </div>
                 <div>
                   <label className="text-xs text-gray-600">Claim Summary</label>
-                  <input type="file" onChange={(e) => setClaimSummaryFile(e.target.files?.[0] ?? null)} />
+                  <Button variant="outline" size="sm" onClick={() => setClaimSummaryFile(makeDocFile("claim_summary.pdf"))}>
+                    Upload
+                  </Button>
+                  {claimSummaryFile && <p className="text-[11px] text-gray-500 mt-1 truncate">{claimSummaryFile.name}</p>}
                 </div>
                 <div>
                   <label className="text-xs text-gray-600">Claim MIS</label>
-                  <input type="file" onChange={(e) => setClaimMisFile(e.target.files?.[0] ?? null)} />
+                  <Button variant="outline" size="sm" onClick={() => setClaimMisFile(makeDocFile("claim_mis.pdf"))}>
+                    Upload
+                  </Button>
+                  {claimMisFile && <p className="text-[11px] text-gray-500 mt-1 truncate">{claimMisFile.name}</p>}
                 </div>
               </div>
             </Card>
           </div>
+        )}
+          </>
         )}
       </Modal>
     </PageTransition>

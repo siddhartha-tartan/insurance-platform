@@ -402,6 +402,34 @@ export const MockBackendProvider: React.FC<{ children: React.ReactNode }> = ({ c
         }
         makeEndorsementTxn(1000);
         finalStatus = "Inactive";
+      } else if (e.payload.action === "BuyTopup") {
+        // Employee voluntary add-on. Persist on employee record.
+        if (idx !== -1) {
+          employees[idx] = {
+            ...employees[idx],
+            policies: { ...employees[idx].policies, topup: true },
+            topupSumInsured: e.payload.topupSumInsured,
+            topupActivatedAt: now,
+            lastEndorsedAt: now,
+          };
+        }
+        // Simulate premium debit (employee-paid): record as a Purchase on CD ledger for demo tracking.
+        // NOTE: In production this would be an employee payment, not corporate CD.
+        dispatch({
+          type: "ADD_CD_TRANSACTION",
+          txn: {
+            id: generateId("txn"),
+            type: "Purchase",
+            status: "Success",
+            amount: -Math.abs(e.payload.premiumAmount),
+            createdAt: now,
+            description: `Top-up purchase (${e.payload.premiumFrequency.toLowerCase()})`,
+            invoiceId: generateInvoiceId(),
+            timeline: [{ state: "Initiated", at: now }, { state: "Processing", at: now }, { state: "Success", at: now }],
+            relatedEndorsementId: e.id,
+          },
+        });
+        finalStatus = "Active";
       }
 
       dispatch({ type: "SET_EMPLOYEES", employees });

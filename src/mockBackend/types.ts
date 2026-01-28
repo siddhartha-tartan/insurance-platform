@@ -35,6 +35,9 @@ export interface Employee {
   policies: PolicySelection;
   status: EmployeeStatus;
   lastEndorsedAt?: string; // ISO datetime
+  // Optional add-ons (e.g., voluntary top-up)
+  topupSumInsured?: number; // INR (additional over base)
+  topupActivatedAt?: string; // ISO datetime
   dependents: Dependent[];
 }
 
@@ -51,7 +54,8 @@ export type EndorsementAction =
   | "AddEmployee"
   | "RemoveEmployee"
   | "AddDependent"
-  | "RemoveDependent";
+  | "RemoveDependent"
+  | "BuyTopup";
 
 export type DependentEventType =
   | "Marriage"
@@ -108,6 +112,23 @@ export type EndorsementPayload =
       eventDate: string; // ISO date YYYY-MM-DD
       documentProvided?: boolean;
       dependentId: string;
+    }
+  | {
+      action: "BuyTopup";
+      employeeId: string;
+      topupPlanId: string;
+      topupSumInsured: number; // INR (additional cover)
+      coverageType: "Self" | "Family";
+      // Optional deductible for top-up/super top-up
+      deductible?: number; // INR
+      premiumAmount: number; // INR
+      premiumFrequency: "Monthly" | "Annual";
+      paymentMethod: "UPI_Autopay" | "Card" | "PayrollDeduction";
+      startDate: string; // ISO date YYYY-MM-DD
+      consent: {
+        termsAccepted: boolean;
+        medicalDeclarationAccepted: boolean;
+      };
     };
 
 export interface EndorsementRequest {

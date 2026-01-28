@@ -29,6 +29,8 @@ function labelForAction(action: EndorsementRequest["action"]): string {
       return "Add Dependent";
     case "RemoveDependent":
       return "Remove Dependent";
+    case "BuyTopup":
+      return "Buy Top-up";
     default:
       return action;
   }
@@ -341,6 +343,28 @@ export const HREndorsements: React.FC = () => {
     const parsed = parseCsv(text);
     const res = validateBulkEmployeeRemoveCsv(parsed.rows);
     setBulkRemovePreview({ errors: res.errors, rows: res.parsed });
+  };
+
+  const mockUploadBulkAdd = async () => {
+    const headers = ["Employee ID", "Relationship", "Member Name", "DOB", "Gender", "Email", "Mobile", "Joining Date", "Sum Insured"];
+    const csv = [
+      headers.join(","),
+      ["EMP20001", "Self", "New Joiner 1", "01-01-1998", "Other", "new.joiner1@democorp.com", "+91 9000000001", "01-01-2024", "300000"].join(","),
+      ["EMP20002", "Self", "New Joiner 2", "02-02-1997", "Female", "new.joiner2@democorp.com", "+91 9000000002", "05-02-2024", "500000"].join(","),
+    ].join("\n");
+    const f = new File([csv], "bulk_add_employees_demo.csv", { type: "text/csv" });
+    await onBulkAddFile(f);
+  };
+
+  const mockUploadBulkRemove = async () => {
+    const headers = ["Employee ID", "Date of Leaving", "Reason"];
+    const csv = [
+      headers.join(","),
+      ["EMP10004", "10-01-2026", "Employee exit (demo)"].join(","),
+      ["EMP10001", "12-01-2026", "Exit confirmed by HRMS (demo)"].join(","),
+    ].join("\n");
+    const f = new File([csv], "bulk_remove_employees_demo.csv", { type: "text/csv" });
+    await onBulkRemoveFile(f);
   };
 
   const submitBulkAdd = () => {
@@ -720,14 +744,9 @@ export const HREndorsements: React.FC = () => {
                 </label>
               ))}
             </div>
-            <input
-              type="file"
-              accept=".csv,text/csv"
-              onChange={(e) => {
-                const f = e.target.files?.[0];
-                if (f) void onBulkAddFile(f);
-              }}
-            />
+            <Button variant="outline" onClick={() => void mockUploadBulkAdd()}>
+              Upload CSV
+            </Button>
             {bulkAddPreview && (
               <div className="mt-4">
                 {bulkAddPreview.errors.length > 0 ? (
@@ -760,14 +779,9 @@ export const HREndorsements: React.FC = () => {
             <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
               Upload CSV with Employee ID, Date of Leaving, Reason. Each row creates a separate endorsement request.
             </p>
-            <input
-              type="file"
-              accept=".csv,text/csv"
-              onChange={(e) => {
-                const f = e.target.files?.[0];
-                if (f) void onBulkRemoveFile(f);
-              }}
-            />
+            <Button variant="outline" onClick={() => void mockUploadBulkRemove()}>
+              Upload CSV
+            </Button>
             {bulkRemovePreview && (
               <div className="mt-4">
                 {bulkRemovePreview.errors.length > 0 ? (
@@ -1017,6 +1031,32 @@ export const HREndorsements: React.FC = () => {
                       </div>
                     );
                   })()}
+                </div>
+              )}
+
+              {selectedRequest.payload.action === "BuyTopup" && (
+                <div className="space-y-3">
+                  <div className="grid md:grid-cols-2 gap-3 text-sm text-gray-900 dark:text-white">
+                    <div>
+                      <span className="text-gray-500">Plan:</span> {selectedRequest.payload.topupPlanId}
+                    </div>
+                    <div>
+                      <span className="text-gray-500">Top-up cover:</span> {formatInr(selectedRequest.payload.topupSumInsured)}
+                    </div>
+                    <div>
+                      <span className="text-gray-500">Premium:</span> {formatInr(selectedRequest.payload.premiumAmount)} / {selectedRequest.payload.premiumFrequency}
+                    </div>
+                    <div>
+                      <span className="text-gray-500">Start date:</span> {selectedRequest.payload.startDate}
+                    </div>
+                    <div className="md:col-span-2">
+                      <span className="text-gray-500">Payment method:</span> {selectedRequest.payload.paymentMethod}
+                    </div>
+                  </div>
+                  <div className="text-xs text-gray-600 dark:text-gray-400">
+                    Consent: terms {selectedRequest.payload.consent.termsAccepted ? "accepted" : "not accepted"} • medical declaration{" "}
+                    {selectedRequest.payload.consent.medicalDeclarationAccepted ? "accepted" : "not accepted"}
+                  </div>
                 </div>
               )}
             </Card>

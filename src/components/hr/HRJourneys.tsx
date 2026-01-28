@@ -156,6 +156,38 @@ export const HRJourneys: React.FC = () => {
     });
   };
 
+  const mockUploadEmployeeCsv = () => {
+    const headers = ["Employee ID", "Relationship", "Member Name", "DOB", "Gender", "Email", "Mobile", "Joining Date"];
+    const rows: Record<string, string>[] = [
+      {
+        "Employee ID": "EMP12345",
+        Relationship: "Self",
+        "Member Name": "Rahul Sharma",
+        DOB: "18-08-1993",
+        Gender: "Male",
+        Email: "rahul.sharma@democorp.com",
+        Mobile: "9876543210",
+        "Joining Date": "01-04-2022",
+      },
+      { "Employee ID": "EMP12345", Relationship: "Spouse", "Member Name": "Ananya Sharma", DOB: "11-02-1995", Gender: "Female", Email: "", Mobile: "", "Joining Date": "" },
+      {
+        "Employee ID": "EMP10002",
+        Relationship: "Self",
+        "Member Name": "Amit Kumar",
+        DOB: "21-05-1991",
+        Gender: "Male",
+        Email: "amit.kumar@democorp.com",
+        Mobile: "9899001122",
+        "Joining Date": "15-01-2021",
+      },
+    ];
+    const csv = toCsv(headers, rows);
+    const f = new File([csv], "hr_employee_upload_demo.csv", { type: "text/csv" });
+    setCsvFile(f);
+    setCsvErrors([]);
+    setError(null);
+  };
+
   const collateFromSftp = async (quote: Quote) => {
     const headers = ["Employee ID", "Relationship", "Member Name", "DOB", "Gender", "Email", "Mobile", "Joining Date"];
     const rows = [
@@ -352,17 +384,12 @@ export const HRJourneys: React.FC = () => {
 
               {source === "CSV" && (
                 <div className="space-y-3">
-                  <input
-                    type="file"
-                    accept=".csv,text/csv"
-                    onChange={(e) => {
-                      const f = e.target.files?.[0];
-                      if (!f) return;
-                      setCsvFile(f);
-                      setCsvErrors([]);
-                      setError(null);
-                    }}
-                  />
+                  <Button variant="outline" onClick={mockUploadEmployeeCsv}>
+                    Upload CSV
+                  </Button>
+                  {csvFile && (
+                    <p className="text-[11px] text-gray-500">Uploaded: <span className="font-medium">{csvFile.name}</span></p>
+                  )}
                   {csvErrors.length > 0 && (
                     <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-3">
                       <p className="text-sm font-semibold text-red-700 dark:text-red-300 mb-2">Validation errors</p>
