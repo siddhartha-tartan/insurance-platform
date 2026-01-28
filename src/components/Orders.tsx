@@ -5,6 +5,8 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { mockEmployeeInsuranceSnapshot } from "@/domain/insurance/mock";
+import { useMockBackend } from "@/contexts/MockBackendContext";
+import { formatInr } from "@/mockBackend/utils";
 
 interface OrdersProps {
   onLogout: () => void;
@@ -14,7 +16,40 @@ interface OrdersProps {
 export const Orders: React.FC<OrdersProps> = ({ onLogout, onNavigate }) => {
   const [activeTab, setActiveTab] = useState<'policies' | 'claims'>('policies');
   const snapshot = mockEmployeeInsuranceSnapshot;
-  const policies = snapshot.policies;
+  const { state, actions } = useMockBackend();
+  const employee = actions.getEmployee(snapshot.employeeId);
+
+  const latestTopupReq = [...state.endorsements]
+    .filter((e) => e.employeeId === snapshot.employeeId && e.action === "BuyTopup")
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))[0];
+
+  const topupEffectiveStatus: "None" | "Pending" | "Active" =
+    employee?.policies.topup ? "Active" : latestTopupReq && ["PendingApproval", "PendingOnInsurer"].includes(latestTopupReq.status) ? "Pending" : "None";
+
+  const topupSumInsured =
+    employee?.topupSumInsured ??
+    (latestTopupReq && latestTopupReq.payload.action === "BuyTopup" ? latestTopupReq.payload.topupSumInsured : undefined);
+
+  const policies = (() => {
+    const base = snapshot.policies.slice();
+    if (topupEffectiveStatus === "None") return base;
+
+    const statusLabel = topupEffectiveStatus === "Active" ? "Active" : "Pending";
+    base.unshift({
+      id: "pol-topup-001",
+      policyNumber: topupEffectiveStatus === "Active" ? "TOPUP-2024-0007781" : "TOPUP-PENDING",
+      planId: "plan-topup-health-10l",
+      planName: "Super Top-up",
+      status: statusLabel as any,
+      coverageSummary: `${topupSumInsured ? `${formatInr(topupSumInsured)} additional over base cover` : "Additional cover over base plan"} • Family floater`,
+      startDate: "—",
+      endDate: "—",
+      insurerName: snapshot.policies[0]?.insurerName ?? "Kotak General Insurance (Demo)",
+      tpaName: snapshot.policies[0]?.tpaName,
+      members: snapshot.policies[0]?.members ?? [{ relation: "self" as const, name: snapshot.employeeName }],
+    });
+    return base;
+  })();
   const claims = snapshot.claims;
 
   return (
@@ -71,6 +106,8 @@ export const Orders: React.FC<OrdersProps> = ({ onLogout, onNavigate }) => {
                           className={
                             policy.status === 'Active'
                               ? 'bg-green-100 text-green-700 dark:bg-green-900/30'
+                              : policy.status === 'Pending'
+                                ? 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30'
                               : 'bg-gray-100 text-gray-700 dark:bg-gray-800/40'
                           }
                         >
@@ -111,9 +148,18 @@ export const Orders: React.FC<OrdersProps> = ({ onLogout, onNavigate }) => {
 
                 {/* Actions */}
                 <div className="flex flex-wrap gap-2">
-                  <Button size="sm">View e-card</Button>
-                  <Button variant="outline" size="sm">Network hospitals</Button>
-                  <Button variant="outline" size="sm">Download policy</Button>
+                  {policy.status === "Pending" ? (
+                    <>
+                      <Button size="sm" onClick={() => onNavigate?.("agent")}>Track enrollment</Button>
+                      <Button variant="outline" size="sm">View benefits</Button>
+                    </>
+                  ) : (
+                    <>
+                      <Button size="sm">View e-card</Button>
+                      <Button variant="outline" size="sm">Network hospitals</Button>
+                      <Button variant="outline" size="sm">Download policy</Button>
+                    </>
+                  )}
                 </div>
               </Card>
             ))}

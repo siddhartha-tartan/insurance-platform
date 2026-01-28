@@ -141,6 +141,12 @@ export const InsurerContent: React.FC<InsurerContentProps> = ({ activeTab }) => 
     });
   };
 
+  const mockUploadInsurersCsv = async () => {
+    const csv = ["Name,Code", "Kotak General Insurance,KOTAK", "ICICI Lombard,ICICIL", "HDFC ERGO,HDFCERGO"].join("\n");
+    const f = new File([csv], "insurers_demo.csv", { type: "text/csv" });
+    await bulkUploadInsurers(f);
+  };
+
   return (
     <PageTransition pageKey={activeTab}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -173,7 +179,9 @@ export const InsurerContent: React.FC<InsurerContentProps> = ({ activeTab }) => 
             <Card className="p-6">
               <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-3">Bulk upload insurers (CSV)</h3>
               <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">Headers supported: Name, Code</p>
-              <input type="file" accept=".csv,text/csv" onChange={(e) => { const f = e.target.files?.[0]; if (f) void bulkUploadInsurers(f); }} />
+              <Button variant="outline" onClick={() => void mockUploadInsurersCsv()}>
+                Upload CSV
+              </Button>
               {bulkErrors.length > 0 && (
                 <div className="mt-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-3">
                   <p className="text-sm font-semibold text-red-700 dark:text-red-300 mb-2">Validation errors</p>
